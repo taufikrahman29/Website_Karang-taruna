@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight, HeartHandshake, Leaf, ShieldCheck } from "lucide-react";
 import { prisma } from "@/lib/prisma";
+import { safeDb } from "@/lib/queries";
 import { formatDateID } from "@/lib/utils";
 import { PageHeader } from "@/components/public/PageHeader";
 import { Card, CardContent } from "@/components/ui/card";
@@ -15,23 +16,27 @@ export const metadata = {
 };
 
 export default async function PengabdianPage() {
-  const [programs, news, verifiedReports] = await Promise.all([
-    prisma.program.findMany({
-      where: { slug: { in: ["cikancung-peduli", "cikancung-hijau"] } },
-      orderBy: { orderIndex: "asc" },
-    }),
-    prisma.news.findMany({
-      where: { status: "PUBLISHED", category: "PENGABDIAN" },
-      orderBy: { publishedAt: "desc" },
-      take: 6,
-    }),
-    prisma.activityReport.findMany({
-      where: { status: "VERIFIED" },
-      include: { village: { select: { name: true } } },
-      orderBy: { activityDate: "desc" },
-      take: 6,
-    }),
-  ]);
+  const [programs, news, verifiedReports] = await safeDb(
+    () =>
+      Promise.all([
+        prisma.program.findMany({
+          where: { slug: { in: ["cikancung-peduli", "cikancung-hijau"] } },
+          orderBy: { orderIndex: "asc" },
+        }),
+        prisma.news.findMany({
+          where: { status: "PUBLISHED", category: "PENGABDIAN" },
+          orderBy: { publishedAt: "desc" },
+          take: 6,
+        }),
+        prisma.activityReport.findMany({
+          where: { status: "VERIFIED" },
+          include: { village: { select: { name: true } } },
+          orderBy: { activityDate: "desc" },
+          take: 6,
+        }),
+      ]),
+    [[], [], []]
+  );
 
   return (
     <div>

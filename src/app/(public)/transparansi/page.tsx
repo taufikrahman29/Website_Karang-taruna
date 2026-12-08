@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { FileCheck2, Lock, ShieldCheck, Users } from "lucide-react";
 import { prisma } from "@/lib/prisma";
+import { safeDb } from "@/lib/queries";
 import { formatCurrencyIDR, formatDateID } from "@/lib/utils";
 import { PageHeader } from "@/components/public/PageHeader";
 import { Card, CardContent } from "@/components/ui/card";
@@ -16,18 +17,22 @@ export const metadata = {
 };
 
 export default async function TransparansiPage() {
-  const [records, programs, partners, verifiedReportsCount] = await Promise.all([
-    prisma.transparencyRecord.findMany({
-      where: { isPublic: true },
-      orderBy: [{ fiscalYear: "desc" }, { publishedAt: "desc" }],
-    }),
-    prisma.program.findMany({ orderBy: { orderIndex: "asc" } }),
-    prisma.partnership.findMany({
-      where: { status: "AKTIF" },
-      orderBy: { organizationName: "asc" },
-    }),
-    prisma.activityReport.count({ where: { status: "VERIFIED" } }),
-  ]);
+  const [records, programs, partners, verifiedReportsCount] = await safeDb(
+    () =>
+      Promise.all([
+        prisma.transparencyRecord.findMany({
+          where: { isPublic: true },
+          orderBy: [{ fiscalYear: "desc" }, { publishedAt: "desc" }],
+        }),
+        prisma.program.findMany({ orderBy: { orderIndex: "asc" } }),
+        prisma.partnership.findMany({
+          where: { status: "AKTIF" },
+          orderBy: { organizationName: "asc" },
+        }),
+        prisma.activityReport.count({ where: { status: "VERIFIED" } }),
+      ]),
+    [[], [], [], 0]
+  );
 
   return (
     <div>

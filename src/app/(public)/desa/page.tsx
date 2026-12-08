@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight, Building2, FileCheck2, Search, Users } from "lucide-react";
 import { prisma } from "@/lib/prisma";
+import { safeDb } from "@/lib/queries";
 import { PageHeader } from "@/components/public/PageHeader";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -22,25 +23,29 @@ export default async function DesaDirectoryPage({
   const sp = await searchParams;
   const q = sp.q?.trim() ?? "";
 
-  const villages = await prisma.village.findMany({
-    where: {
-      isActive: true,
-      ...(q
-        ? {
-            OR: [
-              { name: { contains: q } },
-              { code: { contains: q } },
-            ],
-          }
-        : {}),
-    },
-    orderBy: { name: "asc" },
-    include: {
-      _count: {
-        select: { officials: true, members: true, reports: true, news: true },
-      },
-    },
-  });
+  const villages = await safeDb(
+    () =>
+      prisma.village.findMany({
+        where: {
+          isActive: true,
+          ...(q
+            ? {
+                OR: [
+                  { name: { contains: q } },
+                  { code: { contains: q } },
+                ],
+              }
+            : {}),
+        },
+        orderBy: { name: "asc" },
+        include: {
+          _count: {
+            select: { officials: true, members: true, reports: true, news: true },
+          },
+        },
+      }),
+    []
+  );
 
   return (
     <div>

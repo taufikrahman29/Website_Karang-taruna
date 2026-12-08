@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { FileText, Search } from "lucide-react";
 import { prisma } from "@/lib/prisma";
+import { safeDb } from "@/lib/queries";
 import { formatDateID, formatFileSize } from "@/lib/utils";
 import { PageHeader } from "@/components/public/PageHeader";
 import { Card, CardContent } from "@/components/ui/card";
@@ -37,18 +38,22 @@ export default async function UnduhanPage({
     ? (sp.category as DocumentCategory)
     : undefined;
 
-  const docs = await prisma.documentArchive.findMany({
-    where: {
-      accessLevel: "PUBLIC",
-      ...(category ? { category } : {}),
-      ...(q
-        ? {
-            OR: [{ title: { contains: q } }, { description: { contains: q } }],
-          }
-        : {}),
-    },
-    orderBy: { createdAt: "desc" },
-  });
+  const docs = await safeDb(
+    () =>
+      prisma.documentArchive.findMany({
+        where: {
+          accessLevel: "PUBLIC",
+          ...(category ? { category } : {}),
+          ...(q
+            ? {
+                OR: [{ title: { contains: q } }, { description: { contains: q } }],
+              }
+            : {}),
+        },
+        orderBy: { createdAt: "desc" },
+      }),
+    []
+  );
 
   return (
     <div>

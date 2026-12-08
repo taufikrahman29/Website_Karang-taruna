@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight, Layers, MapPin, User } from "lucide-react";
 import { prisma } from "@/lib/prisma";
+import { safeDb } from "@/lib/queries";
 import { PageHeader } from "@/components/public/PageHeader";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -14,10 +15,14 @@ export const metadata = {
 };
 
 export default async function ProgramListPage() {
-  const programs = await prisma.program.findMany({
-    orderBy: { orderIndex: "asc" },
-    include: { _count: { select: { news: true, galleryItems: true, reports: true } } },
-  });
+  const programs = await safeDb(
+    () =>
+      prisma.program.findMany({
+        orderBy: { orderIndex: "asc" },
+        include: { _count: { select: { news: true, galleryItems: true, reports: true } } },
+      }),
+    []
+  );
 
   return (
     <div>

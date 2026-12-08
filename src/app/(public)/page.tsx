@@ -24,63 +24,96 @@ import { Card, CardContent } from "@/components/ui/card";
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [
-    settings,
-    villagesCount,
-    membersCount,
-    programsCount,
-    reportsCount,
-    latestNews,
-    programs,
-    upcomingAgendas,
-    villages,
-    galleryItems,
-    partners,
-  ] = await Promise.all([
-    getWebsiteSettings(),
-    prisma.village.count({ where: { isActive: true } }),
-    prisma.member.count(),
-    prisma.program.count(),
-    prisma.activityReport.count(),
-    prisma.news.findMany({
-      where: { status: "PUBLISHED" },
-      orderBy: [{ isFeatured: "desc" }, { publishedAt: "desc" }],
-      take: 4,
-      include: { village: { select: { name: true } } },
-    }),
-    prisma.program.findMany({
-      orderBy: { orderIndex: "asc" },
-      take: 6,
-    }),
-    prisma.agenda.findMany({
-      where: { status: { in: ["UPCOMING", "ONGOING"] } },
-      orderBy: { startDate: "asc" },
-      take: 3,
-    }),
-    prisma.village.findMany({
-      where: { isActive: true },
-      orderBy: { name: "asc" },
-      take: 9,
-      include: {
-        _count: { select: { members: true, reports: true } },
-      },
-    }),
-    prisma.galleryItem.findMany({
-      orderBy: [{ isFeatured: "desc" }, { createdAt: "desc" }],
-      take: 4,
-    }),
-    prisma.partnership.findMany({
-      where: { status: "AKTIF" },
-      orderBy: [{ isFeatured: "desc" }, { createdAt: "desc" }],
-      take: 6,
-    }),
-  ]);
+  const settings = await getWebsiteSettings();
+
+  let dbConnected = true;
+  let villagesCount = 9;
+  let membersCount = 0;
+  let programsCount = 6;
+  let reportsCount = 0;
+  let latestNews: Awaited<ReturnType<typeof prisma.news.findMany>> = [];
+  let programs: Awaited<ReturnType<typeof prisma.program.findMany>> = [];
+  let upcomingAgendas: Awaited<ReturnType<typeof prisma.agenda.findMany>> = [];
+  let villages: Array<{
+    id: string;
+    name: string;
+    slug: string;
+    code: string | null;
+    logoUrl: string | null;
+    period: string;
+  }> = [];
+  let galleryItems: Awaited<ReturnType<typeof prisma.galleryItem.findMany>> = [];
+  let partners: Awaited<ReturnType<typeof prisma.partnership.findMany>> = [];
+
+  try {
+    [
+      villagesCount,
+      membersCount,
+      programsCount,
+      reportsCount,
+      latestNews,
+      programs,
+      upcomingAgendas,
+      villages,
+      galleryItems,
+      partners,
+    ] = await Promise.all([
+      prisma.village.count({ where: { isActive: true } }),
+      prisma.member.count(),
+      prisma.program.count(),
+      prisma.activityReport.count(),
+      prisma.news.findMany({
+        where: { status: "PUBLISHED" },
+        orderBy: [{ isFeatured: "desc" }, { publishedAt: "desc" }],
+        take: 4,
+      }),
+      prisma.program.findMany({
+        orderBy: { orderIndex: "asc" },
+        take: 6,
+      }),
+      prisma.agenda.findMany({
+        where: { status: { in: ["UPCOMING", "ONGOING"] } },
+        orderBy: { startDate: "asc" },
+        take: 3,
+      }),
+      prisma.village.findMany({
+        where: { isActive: true },
+        orderBy: { name: "asc" },
+        take: 9,
+        select: {
+          id: true,
+          name: true,
+          slug: true,
+          code: true,
+          logoUrl: true,
+          period: true,
+        },
+      }),
+      prisma.galleryItem.findMany({
+        orderBy: [{ isFeatured: "desc" }, { createdAt: "desc" }],
+        take: 4,
+      }),
+      prisma.partnership.findMany({
+        where: { status: "AKTIF" },
+        orderBy: [{ isFeatured: "desc" }, { createdAt: "desc" }],
+        take: 6,
+      }),
+    ]);
+  } catch (err) {
+    console.error("[HomePage] Database connection error:", err);
+    dbConnected = false;
+  }
 
   const leadNews = latestNews[0];
   const secondaryNews = latestNews.slice(1);
 
   return (
     <div className="space-y-0">
+      {!dbConnected && (
+        <div className="bg-sky-50 dark:bg-sky-950/60 border-b border-sky-200 dark:border-sky-800 px-4 py-2.5 text-center text-xs text-sky-900 dark:text-sky-200">
+          <strong>Mode Pratinjau Server:</strong> Database PostgreSQL belum terhubung atau belum dimigrasi. Hubungkan <code className="font-mono font-bold">DATABASE_URL</code> PostgreSQL &amp; <code className="font-mono font-bold">AUTH_SECRET</code> di Vercel Environment Variables lalu lakukan Redeploy.
+        </div>
+      )}
       {/* 1. HERO SECTION */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#071B4D] via-[#1D4ED8] to-[#0EA5E9] text-white">
         <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#FFFFFF_1px,transparent_1px)] [background-size:24px_24px]" />
@@ -399,15 +432,15 @@ export default async function HomePage() {
                         program.status === "ACTIVE"
                           ? "green"
                           : program.status === "COMPLETED"
-                          ? "blue"
-                          : "gold"
+                            ? "blue"
+                            : "gold"
                       }
                     >
                       {program.status === "ACTIVE"
                         ? "Berjalan"
                         : program.status === "COMPLETED"
-                        ? "Selesai"
-                        : "Terjadwal"}
+                          ? "Selesai"
+                          : "Terjadwal"}
                     </Badge>
                   </div>
                 </div>

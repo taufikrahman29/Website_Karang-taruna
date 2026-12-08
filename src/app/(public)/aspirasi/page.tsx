@@ -14,14 +14,17 @@ export const metadata = {
 };
 
 export default async function AspirasiPage() {
-  const [settings, villages] = await Promise.all([
-    getWebsiteSettings(),
-    prisma.village.findMany({
+  const settings = await getWebsiteSettings();
+  let villages: Array<{ id: string; name: string }> = [];
+  try {
+    villages = await prisma.village.findMany({
       where: { isActive: true },
       orderBy: { name: "asc" },
       select: { id: true, name: true },
-    }),
-  ]);
+    });
+  } catch (err) {
+    console.error("[AspirasiPage] Database unavailable:", err);
+  }
 
   const categories = safeJsonParse<string[]>(
     settings?.aspirationCategoriesJson,

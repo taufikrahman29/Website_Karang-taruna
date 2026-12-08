@@ -1,51 +1,31 @@
 # Panduan Deployment & Operasional — Portal Digital Karang Taruna Kecamatan Cikancung
 
-## 1. Ringkasan Arsitektur
-- **Framework**: Next.js 16 (App Router) + TypeScript
-- **Styling**: Tailwind CSS v4 (Institutional Navy `#071B4D`, Primary Blue `#0D6EFD`, Gold `#F4B400`)
-- **Database & ORM**: Prisma ORM (SQLite untuk pengembangan lokal; PostgreSQL untuk produksi)
-- **Autentikasi & Keamanan**: JWT HMAC-SHA256 pada cookie HTTP-Only (`SameSite=Lax`), `bcryptjs`, validasi `Zod`, proteksi CSRF origin, rate limiting, dan `AuditLog` terintegrasi.
-- **Role-Based Access Control (RBAC)**:
-  1. `SUPER_ADMIN`
-  2. `ADMIN_KECAMATAN`
-  3. `SEKRETARIAT`
-  4. `ADMIN_DESA` (terisolasi pada `villageId` masing-masing di backend)
-  5. `HUMAS`
-  6. `BENDAHARA`
-  7. `PENGUNJUNG`
+## 1. Mengapa Error 500 Terjadi di Vercel Jika Database Belum Dihubungkan?
+Vercel Serverless bersifat *read-only* dan tidak mendukung SQLite (`file:./dev.db`). Oleh karena itu, proyek ini menyiapkan **dua skema Prisma**:
+- **Produksi / Vercel (`prisma/schema.prisma`)**: Menggunakan **PostgreSQL** (`provider = "postgresql"`).
+- **Lokal (`prisma/schema.sqlite.prisma`)**: Menggunakan **SQLite** otomatis ketika `DATABASE_URL` diawali `file:`.
 
-## 2. Konfigurasi Environment Variables (Produksi)
-Salin `.env.example` menjadi `.env` atau atur di Vercel Environment Variables:
-- `DATABASE_URL`: String koneksi PostgreSQL produksi (contoh Neon / Supabase / RDS).
-- `AUTH_SECRET`: Kunci rahasia minimal 32 karakter acak (`openssl rand -base64 32`). **Wajib diganti** sebelum rilis produksi.
-- `NEXT_PUBLIC_APP_URL`: Domain resmi portal, misalnya `https://karangtarunacikancung.or.id`.
+---
 
-## 3. Migrasi Database ke PostgreSQL (Produksi)
-1. Ubah `provider = "sqlite"` menjadi `provider = "postgresql"` di `prisma/schema.prisma`.
-2. Jalankan migrasi:
-   ```bash
-   npx prisma migrate deploy
-   npx prisma generate
-   npm run db:seed
-   ```
-3. Segera ubah kata sandi default seluruh akun uji coba melalui **Dashboard Admin → User Management** atau ganti di database sebelum membuka akses publik.
+## 2. Langkah Deploy Sukses di Vercel (3 Menit)
+1. **Tambahkan Database PostgreSQL Gratis**:
+   - Di Dashboard Vercel proyek Anda, buka tab **Storage** (atau **Integrations**) → tambahkan **Neon Postgres** / **Supabase** / **Prisma Postgres**, lalu hubungkan ke proyek ini agar `DATABASE_URL` (`postgresql://...`) otomatis terisi.
+2. **Atur Environment Variables di Vercel** (*Settings → Environment Variables*):
+   - `DATABASE_URL`: String koneksi PostgreSQL (`postgresql://...`)
+   - `AUTH_SECRET`: String acak minimal 32 karakter (buat dengan `openssl rand -base64 32`)
+   - `NEXT_PUBLIC_APP_URL`: `https://website-karang-taruna-ten.vercel.app` (atau domain Anda)
+   - `SEED_ADMIN_PASSWORD`: Kata sandi akun `Karta26`
+   - `SEED_DEFAULT_PASSWORD`: Kata sandi awal akun RBAC lainnya
+3. **Redeploy di Vercel**:
+   - Saat build di Vercel berjalan, skrip `scripts/vercel-build.mjs` akan otomatis:
+     1. Menjalankan `prisma generate` untuk PostgreSQL
+     2. Menjalankan `prisma db push --schema=prisma/schema.prisma` untuk membuat seluruh tabel
+     3. Menjalankan `prisma/seed.ts` (aman/idempoten) untuk mengisi 6 program strategis, 9 desa, dan akun admin awal
+     4. Menjalankan `next build`
+4. **Cek Status Koneksi**:
+   - Buka `https://<domain-anda>/api/health` untuk memastikan `"dbConnected": true` dan `"hasAuthSecret": true`.
 
-## 4. Object Storage untuk Unggahan Berkas (Produksi)
-Secara default pada mode lokal/VPS, unggahan disimpan di `public/uploads/`. Untuk deployment serverless (seperti Vercel), hubungkan `src/lib/upload.ts` ke Cloudinary, AWS S3, atau Cloudflare R2 agar berkas foto/PDF tersimpan persisten.
+---
 
-## 5. Strategi Cadangan Data (Backup)
-- **Melalui Dashboard Admin (Super Admin)**: Klik **Ekspor Backup DB (JSON)** pada halaman Overview (`/admin` → `/api/admin/backup`) secara berkala.
-- **Melalui PostgreSQL (`pg_dump`)**:
-  ```bash
-  pg_dump "$DATABASE_URL" --format=custom --file="kt-cikancung-$(date +%F).dump"
-  ```
-
-## 6. Perintah Verifikasi Lokal
-```bash
-npm install
-npx prisma db push
-npm run db:seed
-npm run build
-npm run start
-```
-
+## 3. Catatan Upload File di Vercel
+Secara default pada mode lokal, unggahan berkas disimpan ke `public/uploads/`. Karena filesystem Vercel bersifat sementara, untuk penyimpanan file permanen di produksi hubungkan `src/lib/upload.ts` ke Cloudinary, Vercel Blob, AWS S3, atau Cloudflare R2.

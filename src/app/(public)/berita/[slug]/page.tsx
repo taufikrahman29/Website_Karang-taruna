@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Calendar, Eye, Tag } from "lucide-react";
 import { prisma } from "@/lib/prisma";
+import { safeDb } from "@/lib/queries";
 import { formatDateID } from "@/lib/utils";
 import { PageHeader } from "@/components/public/PageHeader";
 import { Card, CardContent } from "@/components/ui/card";
@@ -17,29 +18,41 @@ export default async function BeritaDetailPage({
 }) {
   const { slug } = await params;
 
-  const article = await prisma.news.findUnique({
-    where: { slug },
-    include: {
-      author: { select: { name: true } },
-      village: { select: { name: true, slug: true } },
-      program: { select: { title: true, slug: true } },
-    },
-  });
+  const article = await safeDb(
+    () =>
+      prisma.news.findUnique({
+        where: { slug },
+        include: {
+          author: { select: { name: true } },
+          village: { select: { name: true, slug: true } },
+          program: { select: { title: true, slug: true } },
+        },
+      }),
+    null
+  );
 
   if (!article || article.status !== "PUBLISHED") {
     notFound();
   }
 
-  await prisma.news.update({
-    where: { id: article.id },
-    data: { viewsCount: { increment: 1 } },
-  });
+  await safeDb(
+    () =>
+      prisma.news.update({
+        where: { id: article.id },
+        data: { viewsCount: { increment: 1 } },
+      }),
+    null
+  );
 
-  const related = await prisma.news.findMany({
-    where: { status: "PUBLISHED", id: { not: article.id } },
-    orderBy: { publishedAt: "desc" },
-    take: 3,
-  });
+  const related = await safeDb(
+    () =>
+      prisma.news.findMany({
+        where: { status: "PUBLISHED", id: { not: article.id } },
+        orderBy: { publishedAt: "desc" },
+        take: 3,
+      }),
+    []
+  );
 
   return (
     <div>

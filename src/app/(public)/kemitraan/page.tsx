@@ -1,6 +1,7 @@
 import React from "react";
 import { Handshake } from "lucide-react";
 import { prisma } from "@/lib/prisma";
+import { safeDb } from "@/lib/queries";
 import { PageHeader } from "@/components/public/PageHeader";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -14,10 +15,14 @@ export const metadata = {
 };
 
 export default async function KemitraanPage() {
-  const partners = await prisma.partnership.findMany({
-    where: { status: { in: ["AKTIF", "SELESAI"] } },
-    orderBy: [{ isFeatured: "desc" }, { createdAt: "desc" }],
-  });
+  const partners = await safeDb(
+    () =>
+      prisma.partnership.findMany({
+        where: { status: { in: ["AKTIF", "SELESAI"] } },
+        orderBy: [{ isFeatured: "desc" }, { createdAt: "desc" }],
+      }),
+    []
+  );
 
   return (
     <div>

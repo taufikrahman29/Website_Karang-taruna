@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CheckCircle2, MapPin, Target, User } from "lucide-react";
 import { prisma } from "@/lib/prisma";
+import { safeDb } from "@/lib/queries";
 import { formatDateID, safeJsonParse } from "@/lib/utils";
 import { PageHeader } from "@/components/public/PageHeader";
 import { Card, CardContent } from "@/components/ui/card";
@@ -23,22 +24,26 @@ export default async function ProgramDetailPage({
 }) {
   const { slug } = await params;
 
-  const program = await prisma.program.findUnique({
-    where: { slug },
-    include: {
-      news: {
-        where: { status: "PUBLISHED" },
-        orderBy: { publishedAt: "desc" },
-        take: 4,
-      },
-      galleryItems: { orderBy: { createdAt: "desc" }, take: 6 },
-      reports: {
-        where: { status: "VERIFIED" },
-        orderBy: { activityDate: "desc" },
-        take: 5,
-      },
-    },
-  });
+  const program = await safeDb(
+    () =>
+      prisma.program.findUnique({
+        where: { slug },
+        include: {
+          news: {
+            where: { status: "PUBLISHED" },
+            orderBy: { publishedAt: "desc" },
+            take: 4,
+          },
+          galleryItems: { orderBy: { createdAt: "desc" }, take: 6 },
+          reports: {
+            where: { status: "VERIFIED" },
+            orderBy: { activityDate: "desc" },
+            take: 5,
+          },
+        },
+      }),
+    null
+  );
 
   if (!program) notFound();
 

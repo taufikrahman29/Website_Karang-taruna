@@ -9,6 +9,7 @@ import {
   Users,
 } from "lucide-react";
 import { prisma } from "@/lib/prisma";
+import { safeDb } from "@/lib/queries";
 import { formatDateID, safeJsonParse } from "@/lib/utils";
 import { PageHeader } from "@/components/public/PageHeader";
 import { Card, CardContent } from "@/components/ui/card";
@@ -23,24 +24,28 @@ export default async function DesaDetailPage({
 }) {
   const { slug } = await params;
 
-  const village = await prisma.village.findUnique({
-    where: { slug },
-    include: {
-      officials: { where: { isActive: true }, orderBy: { orderIndex: "asc" } },
-      news: {
-        where: { status: "PUBLISHED" },
-        orderBy: { publishedAt: "desc" },
-        take: 4,
-      },
-      galleryItems: { orderBy: { createdAt: "desc" }, take: 6 },
-      reports: {
-        where: { status: "VERIFIED" },
-        orderBy: { activityDate: "desc" },
-        take: 5,
-      },
-      _count: { select: { members: true } },
-    },
-  });
+  const village = await safeDb(
+    () =>
+      prisma.village.findUnique({
+        where: { slug },
+        include: {
+          officials: { where: { isActive: true }, orderBy: { orderIndex: "asc" } },
+          news: {
+            where: { status: "PUBLISHED" },
+            orderBy: { publishedAt: "desc" },
+            take: 4,
+          },
+          galleryItems: { orderBy: { createdAt: "desc" }, take: 6 },
+          reports: {
+            where: { status: "VERIFIED" },
+            orderBy: { activityDate: "desc" },
+            take: 5,
+          },
+          _count: { select: { members: true } },
+        },
+      }),
+    null
+  );
 
   if (!village) notFound();
 

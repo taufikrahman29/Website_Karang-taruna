@@ -1,5 +1,6 @@
 import React from "react";
 import { prisma } from "@/lib/prisma";
+import { safeDb } from "@/lib/queries";
 import { PageHeader } from "@/components/public/PageHeader";
 import { Card, CardContent } from "@/components/ui/card";
 import { MemberRegisterForm } from "./MemberRegisterForm";
@@ -12,11 +13,15 @@ export const metadata = {
 };
 
 export default async function DaftarAnggotaPage() {
-  const villages = await prisma.village.findMany({
-    where: { isActive: true },
-    orderBy: { name: "asc" },
-    select: { id: true, name: true },
-  });
+  const villages = await safeDb(
+    () =>
+      prisma.village.findMany({
+        where: { isActive: true },
+        orderBy: { name: "asc" },
+        select: { id: true, name: true },
+      }),
+    []
+  );
 
   return (
     <div>

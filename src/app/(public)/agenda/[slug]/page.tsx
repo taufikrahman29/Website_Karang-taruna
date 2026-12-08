@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Bell, CalendarDays, Info, MapPin, Users } from "lucide-react";
 import { prisma } from "@/lib/prisma";
+import { safeDb } from "@/lib/queries";
 import { formatDateID } from "@/lib/utils";
 import { PageHeader } from "@/components/public/PageHeader";
 import { Card, CardContent } from "@/components/ui/card";
@@ -18,13 +19,17 @@ export default async function AgendaDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const agenda = await prisma.agenda.findUnique({
-    where: { slug },
-    include: {
-      village: { select: { name: true } },
-      _count: { select: { registrations: true } },
-    },
-  });
+  const agenda = await safeDb(
+    () =>
+      prisma.agenda.findUnique({
+        where: { slug },
+        include: {
+          village: { select: { name: true } },
+          _count: { select: { registrations: true } },
+        },
+      }),
+    null
+  );
 
   if (!agenda) notFound();
 

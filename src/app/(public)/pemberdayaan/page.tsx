@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight, Briefcase, Cpu, GraduationCap, UserPlus } from "lucide-react";
 import { prisma } from "@/lib/prisma";
+import { safeDb } from "@/lib/queries";
 import { formatDateID } from "@/lib/utils";
 import { PageHeader } from "@/components/public/PageHeader";
 import { Card, CardContent } from "@/components/ui/card";
@@ -15,19 +16,23 @@ export const metadata = {
 };
 
 export default async function PemberdayaanPage() {
-  const [programs, news] = await Promise.all([
-    prisma.program.findMany({
-      where: {
-        slug: { in: ["pemuda-berdaya", "pemimpin-muda", "digital-youth-movement"] },
-      },
-      orderBy: { orderIndex: "asc" },
-    }),
-    prisma.news.findMany({
-      where: { status: "PUBLISHED", category: "PEMBERDAYAAN" },
-      orderBy: { publishedAt: "desc" },
-      take: 6,
-    }),
-  ]);
+  const [programs, news] = await safeDb(
+    () =>
+      Promise.all([
+        prisma.program.findMany({
+          where: {
+            slug: { in: ["pemuda-berdaya", "pemimpin-muda", "digital-youth-movement"] },
+          },
+          orderBy: { orderIndex: "asc" },
+        }),
+        prisma.news.findMany({
+          where: { status: "PUBLISHED", category: "PEMBERDAYAAN" },
+          orderBy: { publishedAt: "desc" },
+          take: 6,
+        }),
+      ]),
+    [[], []]
+  );
 
   const iconMap: Record<string, React.ElementType> = {
     "pemuda-berdaya": Briefcase,

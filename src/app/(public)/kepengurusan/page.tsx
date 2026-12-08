@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { Building2, ShieldAlert, Users } from "lucide-react";
 import { prisma } from "@/lib/prisma";
+import { safeDb } from "@/lib/queries";
 import { PageHeader } from "@/components/public/PageHeader";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -22,15 +23,19 @@ export default async function KepengurusanPage({
   const sp = await searchParams;
   const levelFilter = sp.level === "DESA" ? "DESA" : sp.level === "KECAMATAN" ? "KECAMATAN" : undefined;
 
-  const officials = await prisma.official.findMany({
-    where: {
-      isActive: true,
-      ...(levelFilter ? { level: levelFilter } : {}),
-      ...(sp.division ? { division: sp.division } : {}),
-    },
-    include: { village: { select: { name: true, slug: true } } },
-    orderBy: [{ level: "asc" }, { orderIndex: "asc" }, { createdAt: "asc" }],
-  });
+  const officials = await safeDb(
+    () =>
+      prisma.official.findMany({
+        where: {
+          isActive: true,
+          ...(levelFilter ? { level: levelFilter } : {}),
+          ...(sp.division ? { division: sp.division } : {}),
+        },
+        include: { village: { select: { name: true, slug: true } } },
+        orderBy: [{ level: "asc" }, { orderIndex: "asc" }, { createdAt: "asc" }],
+      }),
+    []
+  );
 
   const divisions = Array.from(new Set(officials.map((o) => o.division)));
 

@@ -39,6 +39,13 @@ export async function POST(request: Request) {
   }
 
   try {
+    if (process.env.NODE_ENV === "production" && !process.env.AUTH_SECRET) {
+      return NextResponse.json(
+        { error: "Konfigurasi AUTH_SECRET belum diatur di server (Vercel Environment Variables)." },
+        { status: 503 }
+      );
+    }
+
     const body = await request.json();
     const parsed = loginSchema.safeParse(body);
     if (!parsed.success) {

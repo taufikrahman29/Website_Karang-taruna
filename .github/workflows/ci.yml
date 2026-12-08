@@ -16,11 +16,9 @@ jobs:
           node-version: "22"
           cache: "npm"
       - run: npm ci
-      - run: npx prisma generate
+      - run: node scripts/prepare-prisma.mjs
       - run: npx tsc --noEmit
       - run: npm run build
         env:
-          DATABASE_URL: "file:./dev.db"
           AUTH_SECRET: "ci-build-only-placeholder-secret-32chars"
           NEXT_PUBLIC_APP_URL: "http://localhost:3000"
-

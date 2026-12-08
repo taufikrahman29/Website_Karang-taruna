@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { CalendarDays, MapPin, Users } from "lucide-react";
 import { prisma } from "@/lib/prisma";
+import { safeDb } from "@/lib/queries";
 import { formatDateID } from "@/lib/utils";
 import { PageHeader } from "@/components/public/PageHeader";
 import { Card, CardContent } from "@/components/ui/card";
@@ -28,14 +29,18 @@ export default async function AgendaPage({
     ? (sp.scope as AgendaScope)
     : undefined;
 
-  const agendas = await prisma.agenda.findMany({
-    where: scope ? { scope } : {},
-    orderBy: { startDate: "asc" },
-    include: {
-      village: { select: { name: true } },
-      _count: { select: { registrations: true } },
-    },
-  });
+  const agendas = await safeDb(
+    () =>
+      prisma.agenda.findMany({
+        where: scope ? { scope } : {},
+        orderBy: { startDate: "asc" },
+        include: {
+          village: { select: { name: true } },
+          _count: { select: { registrations: true } },
+        },
+      }),
+    []
+  );
 
   return (
     <div>

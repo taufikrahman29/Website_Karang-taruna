@@ -1,5 +1,6 @@
 import React from "react";
 import { prisma } from "@/lib/prisma";
+import { safeDb } from "@/lib/queries";
 import { PageHeader } from "@/components/public/PageHeader";
 import { GalleryGridClient } from "./GalleryGridClient";
 
@@ -11,9 +12,13 @@ export const metadata = {
 };
 
 export default async function GaleriPage() {
-  const items = await prisma.galleryItem.findMany({
-    orderBy: [{ isFeatured: "desc" }, { createdAt: "desc" }],
-  });
+  const items = await safeDb(
+    () =>
+      prisma.galleryItem.findMany({
+        orderBy: [{ isFeatured: "desc" }, { createdAt: "desc" }],
+      }),
+    []
+  );
 
   const serialized = items.map((i) => ({
     id: i.id,

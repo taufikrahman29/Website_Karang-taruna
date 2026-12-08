@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { Newspaper, Search } from "lucide-react";
 import { prisma } from "@/lib/prisma";
+import { safeDb } from "@/lib/queries";
 import { formatDateID } from "@/lib/utils";
 import { PageHeader } from "@/components/public/PageHeader";
 import { Card, CardContent } from "@/components/ui/card";
@@ -42,16 +43,20 @@ export default async function BeritaPage({
       : {}),
   };
 
-  const [items, total] = await Promise.all([
-    prisma.news.findMany({
-      where,
-      orderBy: [{ isFeatured: "desc" }, { publishedAt: "desc" }],
-      skip: (page - 1) * pageSize,
-      take: pageSize,
-      include: { village: { select: { name: true } }, program: { select: { title: true } } },
-    }),
-    prisma.news.count({ where }),
-  ]);
+  const [items, total] = await safeDb(
+    () =>
+      Promise.all([
+        prisma.news.findMany({
+          where,
+          orderBy: [{ isFeatured: "desc" }, { publishedAt: "desc" }],
+          skip: (page - 1) * pageSize,
+          take: pageSize,
+          include: { village: { select: { name: true } }, program: { select: { title: true } } },
+        }),
+        prisma.news.count({ where }),
+      ]),
+    [[], 0]
+  );
 
   const totalPages = Math.ceil(total / pageSize);
 

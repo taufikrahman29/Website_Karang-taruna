@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import QRCode from "qrcode";
 import { ArrowLeft, CheckCircle2, Clock, ShieldCheck } from "lucide-react";
 import { prisma } from "@/lib/prisma";
-import { getWebsiteSettings } from "@/lib/queries";
+import { getWebsiteSettings, safeDb } from "@/lib/queries";
 import { formatDateID } from "@/lib/utils";
 import { PageHeader } from "@/components/public/PageHeader";
 import { Badge } from "@/components/ui/badge";
@@ -19,10 +19,14 @@ export default async function MemberCardPage({
   const { id } = await params;
 
   const [member, settings] = await Promise.all([
-    prisma.member.findUnique({
-      where: { id },
-      include: { village: { select: { name: true, code: true } } },
-    }),
+    safeDb(
+      () =>
+        prisma.member.findUnique({
+          where: { id },
+          include: { village: { select: { name: true, code: true } } },
+        }),
+      null
+    ),
     getWebsiteSettings(),
   ]);
 

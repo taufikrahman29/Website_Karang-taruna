@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { Award, Trophy } from "lucide-react";
 import { prisma } from "@/lib/prisma";
+import { safeDb } from "@/lib/queries";
 import { formatDateID } from "@/lib/utils";
 import { PageHeader } from "@/components/public/PageHeader";
 import { Card, CardContent } from "@/components/ui/card";
@@ -28,17 +29,21 @@ export default async function PrestasiPage({
     ? (sp.level as AchievementLevel)
     : undefined;
 
-  const [achievements, achievementNews] = await Promise.all([
-    prisma.achievement.findMany({
-      where: level ? { level } : {},
-      orderBy: [{ year: "desc" }, { createdAt: "desc" }],
-    }),
-    prisma.news.findMany({
-      where: { status: "PUBLISHED", category: "PRESTASI" },
-      orderBy: { publishedAt: "desc" },
-      take: 4,
-    }),
-  ]);
+  const [achievements, achievementNews] = await safeDb(
+    () =>
+      Promise.all([
+        prisma.achievement.findMany({
+          where: level ? { level } : {},
+          orderBy: [{ year: "desc" }, { createdAt: "desc" }],
+        }),
+        prisma.news.findMany({
+          where: { status: "PUBLISHED", category: "PRESTASI" },
+          orderBy: { publishedAt: "desc" },
+          take: 4,
+        }),
+      ]),
+    [[], []]
+  );
 
   return (
     <div>
