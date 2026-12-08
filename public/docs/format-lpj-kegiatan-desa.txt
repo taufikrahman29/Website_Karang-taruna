@@ -1,0 +1,11 @@
+FORMAT LAPORAN PERTANGGUNGJAWABAN (LPJ) KEGIATAN DESA
+=======================================================
+1. Nama Karang Taruna Desa
+2. Nama Kegiatan & Program Terkait
+3. Tanggal, Lokasi, dan Jumlah Peserta
+4. Ringkasan Pelaksanaan & Capaian
+5. Dokumentasi Foto/Berita Acara
+6. Rekapitulasi Penggunaan Anggaran (jika ada)
+
+Unggah laporan resmi melalui Modul E-Reporting pada Dashboard Admin Desa.
+

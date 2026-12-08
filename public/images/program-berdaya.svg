@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#071B4D"/><stop offset="55%" stop-color="#1E40AF"/><stop offset="100%" stop-color="#38BDF8"/></linearGradient></defs>
+  <rect width="800" height="500" fill="url(#g2)"/>
+  <circle cx="660" cy="140" r="150" fill="#FFFFFF" opacity="0.16"/>
+  <rect x="60" y="320" width="120" height="6" rx="3" fill="#38BDF8"/>
+  <text x="60" y="370" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="34" font-weight="800">PROGRAM STRATEGIS</text>
+  <text x="60" y="415" fill="#BAE6FD" font-family="Arial, sans-serif" font-size="24" font-weight="700">PEMUDA BERDAYA — UMKM &amp; EKONOMI KREATIF</text>
+</svg>

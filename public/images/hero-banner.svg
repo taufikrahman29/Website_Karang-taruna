@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071B4D"/>
+      <stop offset="55%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="78%" cy="30%" r="48%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <g opacity="0.14" stroke="#FFFFFF" stroke-width="1">
+    <path d="M0 105 H1200 M0 210 H1200 M0 315 H1200 M0 420 H1200 M0 525 H1200"/>
+    <path d="M150 0 V630 M300 0 V630 M450 0 V630 M600 0 V630 M750 0 V630 M900 0 V630 M1050 0 V630"/>
+  </g>
+  <circle cx="930" cy="315" r="190" fill="none" stroke="#38BDF8" stroke-width="2" opacity="0.5"/>
+  <circle cx="930" cy="315" r="145" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3" stroke-dasharray="8 8"/>
+  <polygon points="930,185 965,260 1045,270 985,325 1002,405 930,365 858,405 875,325 815,270 895,260" fill="#FFFFFF" opacity="0.92"/>
+  <rect x="84" y="130" width="96" height="6" rx="3" fill="#38BDF8"/>
+  <text x="84" y="190" fill="#7DD3FC" font-family="Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="4">PORTAL DIGITAL RESMI</text>
+  <text x="84" y="255" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="52" font-weight="800">KARANG TARUNA</text>
+  <text x="84" y="318" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="44" font-weight="700">KECAMATAN CIKANCUNG</text>
+  <text x="84" y="382" fill="#E0F2FE" font-family="Arial, sans-serif" font-size="24" font-weight="500">PEMUDA BERGERAK. MASYARAKAT BERDAYA.</text>
+  <rect x="84" y="430" width="520" height="44" rx="22" fill="#FFFFFF" fill-opacity="0.12" stroke="#FFFFFF" stroke-opacity="0.3"/>
+  <text x="110" y="458" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="16" font-weight="600">Kolaborasi • Kepedulian • Pengabdian • Pemberdayaan</text>
+</svg>

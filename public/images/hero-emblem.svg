@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs>
+    <linearGradient id="shield" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071B4D"/>
+      <stop offset="55%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <circle cx="120" cy="120" r="112" fill="url(#shield)" stroke="#FFFFFF" stroke-width="6"/>
+  <circle cx="120" cy="120" r="96" fill="none" stroke="#BAE6FD" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="6 4"/>
+  <polygon points="120,42 138,88 188,92 150,124 162,172 120,146 78,172 90,124 52,92 102,88" fill="#FFFFFF"/>
+  <text x="120" y="200" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2">CIKANCUNG</text>
+</svg>
