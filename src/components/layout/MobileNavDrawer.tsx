@@ -13,7 +13,6 @@ import {
   Image as ImageIcon,
   Landmark,
   Layers,
-  LayoutDashboard,
   MessageSquarePlus,
   Network,
   Newspaper,
@@ -122,8 +121,6 @@ interface MobileNavDrawerProps {
   onClose: () => void;
   orgName?: string;
   logoUrl?: string | null;
-  isLoggedIn?: boolean;
-  userName?: string | null;
 }
 
 export function MobileNavDrawer({
@@ -131,8 +128,6 @@ export function MobileNavDrawer({
   onClose,
   orgName = "Karang Taruna Kecamatan Cikancung",
   logoUrl = "/images/logo-karang-taruna.png",
-  isLoggedIn = false,
-  userName = null,
 }: MobileNavDrawerProps) {
   const pathname = usePathname();
 
@@ -434,24 +429,13 @@ export function MobileNavDrawer({
           </div>
 
           <Link
-            href={isLoggedIn ? "/admin" : "/login"}
+            href="/login"
             onClick={onClose}
             className="flex min-h-[44px] w-full items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs font-semibold text-slate-200 transition-colors hover:border-[#38BDF8]/40 hover:bg-white/[0.08] hover:text-white"
           >
             <span className="flex items-center gap-2 truncate">
-              {isLoggedIn ? (
-                <>
-                  <LayoutDashboard className="h-4 w-4 text-[#38BDF8] shrink-0" />
-                  <span className="truncate">
-                    Dashboard Admin {userName ? `(${userName})` : ""}
-                  </span>
-                </>
-              ) : (
-                <>
-                  <ShieldCheck className="h-4 w-4 text-[#38BDF8] shrink-0" />
-                  <span>Portal Admin Pengurus</span>
-                </>
-              )}
+              <ShieldCheck className="h-4 w-4 text-[#38BDF8] shrink-0" />
+              <span>Portal Admin Pengurus</span>
             </span>
             <ChevronRight className="h-4 w-4 text-slate-400 shrink-0" />
           </Link>

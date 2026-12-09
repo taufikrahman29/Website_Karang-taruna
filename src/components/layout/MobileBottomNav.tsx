@@ -16,15 +16,11 @@ import { MobileNavDrawer } from "@/components/layout/MobileNavDrawer";
 interface MobileBottomNavProps {
   orgName?: string;
   logoUrl?: string | null;
-  isLoggedIn?: boolean;
-  userName?: string | null;
 }
 
 export function MobileBottomNav({
   orgName = "Karang Taruna Kecamatan Cikancung",
   logoUrl = "/images/logo-karang-taruna.png",
-  isLoggedIn = false,
-  userName = null,
 }: MobileBottomNavProps) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -43,8 +39,6 @@ export function MobileBottomNav({
         onClose={() => setMenuOpen(false)}
         orgName={orgName}
         logoUrl={logoUrl}
-        isLoggedIn={isLoggedIn}
-        userName={userName}
       />
 
       {/* Floating Bottom Navigation Dock (Mobile & Tablet) */}

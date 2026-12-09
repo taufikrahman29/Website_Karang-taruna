@@ -7,7 +7,6 @@ import {
   ChevronDown,
   ShieldCheck,
   UserPlus,
-  LayoutDashboard,
 } from "lucide-react";
 import { HEADER_NAV_GROUPS } from "@/lib/navigation";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
@@ -16,16 +15,12 @@ interface PublicNavbarProps {
   orgName?: string;
   logoUrl?: string | null;
   tagline?: string;
-  isLoggedIn?: boolean;
-  userName?: string | null;
 }
 
 export function PublicNavbar({
   orgName = "Karang Taruna Kecamatan Cikancung",
   logoUrl = "/images/logo-karang-taruna.png",
   tagline = "Kolaborasi • Kepedulian • Pengabdian • Pemberdayaan",
-  isLoggedIn = false,
-  userName = null,
 }: PublicNavbarProps) {
   const pathname = usePathname();
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
@@ -62,20 +57,11 @@ export function PublicNavbar({
             </Link>
             <span className="text-white/20">|</span>
             <Link
-              href={isLoggedIn ? "/admin" : "/login"}
+              href="/login"
               className="inline-flex items-center gap-1.5 text-[#38BDF8] hover:text-sky-200 transition-colors font-semibold"
             >
-              {isLoggedIn ? (
-                <>
-                  <LayoutDashboard className="h-3.5 w-3.5" />
-                  <span>Dashboard ({userName})</span>
-                </>
-              ) : (
-                <>
-                  <ShieldCheck className="h-3.5 w-3.5" />
-                  <span>Portal Admin</span>
-                </>
-              )}
+              <ShieldCheck className="h-3.5 w-3.5" />
+              <span>Portal Admin</span>
             </Link>
           </div>
         </div>
@@ -197,11 +183,11 @@ export function PublicNavbar({
               <span>Gabung Anggota</span>
             </Link>
             <Link
-              href={isLoggedIn ? "/admin" : "/login"}
+              href="/login"
               className="lg:hidden inline-flex items-center gap-1.5 rounded-xl bg-[#071B4D] dark:bg-[#1D4ED8] px-3 py-2 text-xs font-bold text-white"
             >
               <ShieldCheck className="h-3.5 w-3.5 text-[#38BDF8]" />
-              <span>{isLoggedIn ? "Admin" : "Masuk"}</span>
+              <span>Masuk</span>
             </Link>
           </div>
         </div>
