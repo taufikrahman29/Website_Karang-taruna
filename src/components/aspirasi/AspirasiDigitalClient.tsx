@@ -76,7 +76,13 @@ export function AspirasiDigitalClient({
   };
 
   useEffect(() => {
-    refreshCaptcha();
+    const t = setTimeout(() => {
+      setCaptcha({
+        a: Math.floor(Math.random() * 8) + 2,
+        b: Math.floor(Math.random() * 8) + 1,
+      });
+    }, 0);
+    return () => clearTimeout(t);
   }, []);
 
   const hasWaConfigured = Boolean(whatsappNumber && whatsappNumber.replace(/\D/g, "").length >= 8);

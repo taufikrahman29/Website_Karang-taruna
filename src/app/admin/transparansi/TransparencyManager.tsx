@@ -58,7 +58,18 @@ export function TransparencyManager({
   };
 
   useEffect(() => {
-    load();
+    let cancelled = false;
+    fetch("/api/admin/transparency")
+      .then((r) => (r.ok ? r.json() : { items: [] }))
+      .then((data) => {
+        if (!cancelled) setItems(data.items ?? []);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const resetForm = () => {

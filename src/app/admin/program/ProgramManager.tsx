@@ -92,7 +92,26 @@ export function ProgramManager({
   };
 
   useEffect(() => {
-    load();
+    let cancelled = false;
+    Promise.all([
+      fetch("/api/admin/programs"),
+      fetch("/api/admin/achievements").catch(() => null),
+    ])
+      .then(async ([pRes, aRes]) => {
+        if (cancelled) return;
+        const pData = pRes.ok ? await pRes.json() : { items: [] };
+        if (!cancelled) setItems(pData.items ?? []);
+        if (aRes && aRes.ok) {
+          const aData = await aRes.json();
+          if (!cancelled) setAchievements(aData.items ?? []);
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const handleUpdateProgress = async (id: string, progress: number, status: string) => {

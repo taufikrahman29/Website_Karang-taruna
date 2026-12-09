@@ -65,7 +65,18 @@ export function NewsManager({
   };
 
   useEffect(() => {
-    load();
+    let cancelled = false;
+    fetch("/api/admin/news")
+      .then((r) => (r.ok ? r.json() : { items: [] }))
+      .then((data) => {
+        if (!cancelled) setItems(data.items ?? []);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const handleSave = async (e: React.FormEvent) => {

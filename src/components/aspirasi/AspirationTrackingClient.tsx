@@ -81,10 +81,29 @@ export function AspirationTrackingClient({
   };
 
   useEffect(() => {
-    if (initialTicket) {
-      performLookup(initialTicket);
-    }
-  }, [initialTicket]);
+    if (!initialTicket) return;
+    const clean = initialTicket.trim().toUpperCase();
+    if (!clean) return;
+    let cancelled = false;
+    fetch(`/api/public/aspirations?ticket=${encodeURIComponent(clean)}`)
+      .then(async (res) => ({ ok: res.ok, data: await res.json() }))
+      .then(({ ok, data }) => {
+        if (cancelled) return;
+        if (!ok) {
+          setNotFoundMsg(data.error ?? "Nomor tiket tidak ditemukan.");
+          return;
+        }
+        setResult(data.item);
+      })
+      .catch(() => {
+        if (!cancelled) {
+          notify({ type: "error", title: "Gagal memuat data tracking." });
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [initialTicket, notify]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

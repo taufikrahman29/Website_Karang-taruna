@@ -53,7 +53,18 @@ export function UsersManager({
   };
 
   useEffect(() => {
-    load();
+    let cancelled = false;
+    fetch("/api/admin/users")
+      .then((r) => (r.ok ? r.json() : { items: [] }))
+      .then((data) => {
+        if (!cancelled) setItems(data.items ?? []);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const handleAdd = async (e: React.FormEvent) => {

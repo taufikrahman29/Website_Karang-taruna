@@ -110,8 +110,7 @@ export function AspirationsManager({
 
   const [deleteId, setDeleteId] = useState<string | null>(null);
 
-  const load = useCallback(async () => {
-    setLoading(true);
+  const buildParams = useCallback(() => {
     const params = new URLSearchParams();
     if (q) params.set("q", q);
     if (statusFilter !== "ALL") params.set("status", statusFilter);
@@ -119,8 +118,12 @@ export function AspirationsManager({
     if (villageFilter !== "ALL") params.set("village", villageFilter);
     if (fromDate) params.set("from", fromDate);
     if (toDate) params.set("to", toDate);
+    return params.toString();
+  }, [q, statusFilter, categoryFilter, villageFilter, fromDate, toDate]);
 
-    const res = await fetch(`/api/admin/aspirations?${params.toString()}`);
+  const load = useCallback(async () => {
+    setLoading(true);
+    const res = await fetch(`/api/admin/aspirations?${buildParams()}`);
     const data = await res.json();
     setItems(data.items ?? []);
     if (data.stats) setStats(data.stats);
@@ -131,11 +134,35 @@ export function AspirationsManager({
       }
     }
     setLoading(false);
-  }, [q, statusFilter, categoryFilter, villageFilter, fromDate, toDate]);
+  }, [buildParams]);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    let cancelled = false;
+    fetch(`/api/admin/aspirations?${buildParams()}`)
+      .then(async (r) => {
+        if (!r.ok || cancelled) return;
+        const data = (await r.json()) as {
+          items?: AspirationItem[];
+          stats?: typeof stats;
+          config?: { aspirationWhatsapp?: string | null; categories?: string[] };
+        };
+        if (cancelled) return;
+        setItems(data.items ?? []);
+        if (data.stats) setStats(data.stats);
+        if (data.config) {
+          setWaNumber(data.config.aspirationWhatsapp ?? "");
+          if (Array.isArray(data.config.categories)) {
+            setCategories(data.config.categories);
+          }
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [buildParams]);
 
   const openDetail = (item: AspirationItem) => {
     setSelected(item);

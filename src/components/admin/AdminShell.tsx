@@ -82,9 +82,8 @@ export function AdminShell({
     hasPermission(session.role, item.module, "read")
   );
 
-  useEffect(() => {
-    setSidebarOpen(false);
-  }, [pathname]);
+  const visibleSearchResults =
+    searchQuery.trim().length >= 2 ? searchResults : [];
 
   useEffect(() => {
     fetch("/api/admin/overview")
@@ -96,10 +95,7 @@ export function AdminShell({
   }, [pathname]);
 
   useEffect(() => {
-    if (searchQuery.trim().length < 2) {
-      setSearchResults([]);
-      return;
-    }
+    if (searchQuery.trim().length < 2) return;
     const timer = setTimeout(() => {
       fetch(`/api/admin/overview?q=${encodeURIComponent(searchQuery.trim())}`)
         .then((r) => (r.ok ? r.json() : null))
@@ -188,6 +184,7 @@ export function AdminShell({
               <Link
                 key={item.href}
                 href={item.href}
+                onClick={() => setSidebarOpen(false)}
                 className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-xs font-semibold transition-colors ${
                   active
                     ? "bg-[#1D4ED8] text-white shadow-sm"
@@ -244,9 +241,9 @@ export function AdminShell({
                 placeholder="Global search (berita, anggota, desa, surat)..."
                 className="h-9 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 pl-9 pr-3 text-xs focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
               />
-              {searchResults.length > 0 && (
+              {visibleSearchResults.length > 0 && (
                 <div className="absolute left-0 right-0 mt-1.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0C1836] shadow-xl p-2 z-50 space-y-1">
-                  {searchResults.map((res, idx) => (
+                  {visibleSearchResults.map((res, idx) => (
                     <Link
                       key={idx}
                       href={res.href}

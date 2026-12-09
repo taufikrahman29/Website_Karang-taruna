@@ -132,7 +132,7 @@ export async function POST(request: Request) {
 
     const year = new Date().getFullYear();
     const totalCount = await prisma.aspiration.count();
-    let seq = totalCount + 1;
+    const seq = totalCount + 1;
     let ticketNumber = `ASP-${year}-${String(seq).padStart(4, "0")}`;
 
     const clash = await prisma.aspiration.findUnique({ where: { ticketNumber } });
