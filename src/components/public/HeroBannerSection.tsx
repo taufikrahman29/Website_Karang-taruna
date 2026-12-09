@@ -184,10 +184,31 @@ export function HeroBannerSection({
         </div>
       </div>
 
-      {/* Hero Title Reveal & Action Bar (Clean below panoramic banner, zero overlap on faces/text) */}
-      <div className="relative z-10 border-t border-white/10 bg-gradient-to-b from-[#040B1F]/95 via-[#071B4D] to-[#0D2E7A]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 pb-14 sm:pt-8 sm:pb-16">
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+      {/* Hero Title Reveal & Action Bar with Rich Layered Background */}
+      <div className="relative z-10 overflow-hidden border-t border-white/10 bg-[#051238]">
+        {/* Atmospheric Banner Continuation Background */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 overflow-hidden"
+        >
+          <img
+            src="/images/hero-aksi-sosial.jpg"
+            alt=""
+            className="h-full w-full object-cover object-bottom opacity-30 blur-[6px] scale-110 select-none"
+            style={{
+              transform: "translate3d(0, calc(var(--hero-scroll, 0px) * -0.06), 0) scale(1.1)",
+              willChange: "transform",
+            }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-br from-[#040B1F]/90 via-[#071B4D]/82 to-[#0E3A8A]/82" />
+          <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#FFFFFF_1px,transparent_1px)] [background-size:22px_22px]" />
+          <div className="absolute -left-20 -top-24 h-72 w-72 rounded-full bg-[#38BDF8]/20 blur-3xl" />
+          <div className="absolute right-[-6%] bottom-[-25%] h-80 w-80 rounded-full bg-[#1D4ED8]/35 blur-3xl" />
+          <div className="hero-sun-rays absolute inset-y-0 right-[15%] w-[40%] bg-[radial-gradient(ellipse_at_center,rgba(255,232,140,0.16)_0%,transparent_70%)] mix-blend-screen" />
+        </div>
+
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-7 pb-14 sm:pt-9 sm:pb-16">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 rounded-3xl border border-white/10 bg-white/[0.04] p-5 sm:p-7 backdrop-blur-md shadow-[0_20px_50px_rgba(2,6,23,0.45)]">
             <div className="hero-title-zoom-in space-y-2.5 max-w-3xl">
               <div className="inline-flex items-center gap-2 rounded-full border border-[#38BDF8]/30 bg-white/[0.06] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#38BDF8]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#38BDF8] shadow-[0_0_8px_#38BDF8]" />
