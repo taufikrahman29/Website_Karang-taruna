@@ -1,36 +1,33 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Home,
   IdCard,
-  LayoutDashboard,
   Menu,
   Newspaper,
-  ShieldCheck,
   Store,
-  UserPlus,
   X,
 } from "lucide-react";
-import { ALL_15_MENUS } from "@/lib/navigation";
+import { MobileNavDrawer } from "@/components/layout/MobileNavDrawer";
 
 interface MobileBottomNavProps {
+  orgName?: string;
+  logoUrl?: string | null;
   isLoggedIn?: boolean;
   userName?: string | null;
 }
 
 export function MobileBottomNav({
+  orgName = "Karang Taruna Kecamatan Cikancung",
+  logoUrl = "/images/logo-karang-taruna.png",
   isLoggedIn = false,
   userName = null,
 }: MobileBottomNavProps) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
 
   const isHome = pathname === "/";
   const isBerita = pathname === "/berita" || pathname.startsWith("/berita/");
@@ -40,105 +37,15 @@ export function MobileBottomNav({
 
   return (
     <>
-      {/* Full 15-Menu Bottom Sheet Drawer */}
-      {menuOpen && (
-        <div
-          className="lg:hidden fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-xs flex items-end"
-          onClick={() => setMenuOpen(false)}
-        >
-          <div
-            className="w-full rounded-t-3xl bg-white dark:bg-[#071B4D] border-t border-slate-200 dark:border-white/15 p-5 pb-28 max-h-[82vh] overflow-y-auto shadow-2xl animate-fade-up"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-200 dark:border-white/10">
-              <div>
-                <div className="font-heading text-sm font-extrabold text-[#071B4D] dark:text-white">
-                  Navigasi Portal Digital
-                </div>
-                <div className="text-[11px] text-slate-500 dark:text-slate-300">
-                  Karang Taruna Kecamatan Cikancung
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setMenuOpen(false)}
-                className="h-8 w-8 rounded-full bg-slate-100 dark:bg-white/10 flex items-center justify-center text-slate-600 dark:text-white cursor-pointer"
-                aria-label="Tutup menu"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            <div className="grid grid-cols-2 gap-2 mb-3">
-              <Link
-                href="/anggota/daftar"
-                className="flex items-center justify-center gap-1.5 rounded-xl bg-[#38BDF8] px-3 py-2.5 text-xs font-bold text-[#071B4D]"
-              >
-                <UserPlus className="h-4 w-4" />
-                <span>Daftar Anggota</span>
-              </Link>
-              <Link
-                href={isLoggedIn ? "/admin" : "/login"}
-                className="flex items-center justify-center gap-1.5 rounded-xl bg-[#1D4ED8] px-3 py-2.5 text-xs font-bold text-white"
-              >
-                {isLoggedIn ? (
-                  <>
-                    <LayoutDashboard className="h-4 w-4" />
-                    <span className="truncate">{userName || "Dashboard"}</span>
-                  </>
-                ) : (
-                  <>
-                    <ShieldCheck className="h-4 w-4" />
-                    <span>Portal Admin</span>
-                  </>
-                )}
-              </Link>
-            </div>
-            <div className="grid grid-cols-2 gap-2 mb-4">
-              <Link
-                href="/aspirasi"
-                className="flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-bold text-white"
-              >
-                <span>Aspirasi Digital</span>
-              </Link>
-              <Link
-                href="/aspirasi/tracking"
-                className="flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 dark:border-white/20 px-3 py-2 text-xs font-bold text-[#071B4D] dark:text-white"
-              >
-                <span>Lacak Tiket</span>
-              </Link>
-            </div>
-
-            <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
-              15 Menu Utama
-            </div>
-            <div className="grid grid-cols-2 gap-1.5">
-              {ALL_15_MENUS.map((item, idx) => {
-                const active =
-                  item.href === "/"
-                    ? pathname === "/"
-                    : pathname === item.href || pathname.startsWith(`${item.href}/`);
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={`flex items-center gap-2 rounded-xl px-3 py-2.5 text-xs font-semibold transition-colors ${
-                      active
-                        ? "bg-[#071B4D] text-white dark:bg-[#1D4ED8]"
-                        : "bg-slate-50 dark:bg-white/5 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10"
-                    }`}
-                  >
-                    <span className="text-[10px] font-bold opacity-60">
-                      {String(idx + 1).padStart(2, "0")}
-                    </span>
-                    <span className="truncate">{item.label}</span>
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Redesigned Dark Navy Glassmorphism Mobile Menu Drawer */}
+      <MobileNavDrawer
+        isOpen={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        orgName={orgName}
+        logoUrl={logoUrl}
+        isLoggedIn={isLoggedIn}
+        userName={userName}
+      />
 
       {/* Floating Bottom Navigation Dock (Mobile & Tablet) */}
       <nav
