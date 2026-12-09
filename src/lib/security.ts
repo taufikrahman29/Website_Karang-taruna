@@ -47,11 +47,21 @@ export function getClientIp(request: Request): string {
 
 export function verifySameOrigin(request: Request): boolean {
   const origin = request.headers.get("origin");
-  const host = request.headers.get("host");
-  if (!origin || !host) return true;
+  if (!origin) return true;
   try {
     const parsedOrigin = new URL(origin);
-    return parsedOrigin.host === host;
+    const allowedHosts = [
+      request.headers.get("host"),
+      request.headers.get("x-forwarded-host"),
+      process.env.VERCEL_URL,
+      process.env.VERCEL_PROJECT_PRODUCTION_URL,
+    ]
+      .filter(Boolean)
+      .flatMap((v) => v!.split(",").map((s) => s.trim()))
+      .filter(Boolean);
+
+    if (allowedHosts.length === 0) return true;
+    return allowedHosts.includes(parsedOrigin.host);
   } catch {
     return false;
   }

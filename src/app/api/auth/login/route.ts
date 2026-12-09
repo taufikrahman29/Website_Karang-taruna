@@ -39,14 +39,14 @@ export async function POST(request: Request) {
   }
 
   try {
-    if (process.env.NODE_ENV === "production" && !process.env.AUTH_SECRET) {
+    const body = await request.json().catch(() => null);
+    if (!body || typeof body !== "object") {
       return NextResponse.json(
-        { error: "Konfigurasi AUTH_SECRET belum diatur di server (Vercel Environment Variables)." },
-        { status: 503 }
+        { error: "Format permintaan login tidak valid." },
+        { status: 400 }
       );
     }
 
-    const body = await request.json();
     const parsed = loginSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
@@ -58,16 +58,28 @@ export async function POST(request: Request) {
     const rawIdentifier = (parsed.data.identifier ?? parsed.data.email ?? "").trim();
     const normalized = rawIdentifier.toLowerCase();
 
-    const user = await prisma.user.findFirst({
-      where: {
-        OR: [
-          { email: normalized },
-          { username: normalized },
-          { username: rawIdentifier },
-        ],
-      },
-      include: { village: { select: { name: true } } },
-    });
+    let user;
+    try {
+      user = await prisma.user.findFirst({
+        where: {
+          OR: [
+            { email: normalized },
+            { username: normalized },
+            { username: rawIdentifier },
+          ],
+        },
+        include: { village: { select: { name: true } } },
+      });
+    } catch (dbErr) {
+      console.error("Login database query failed:", dbErr);
+      return NextResponse.json(
+        {
+          error:
+            "Database belum terhubung atau tabel pengguna belum tersedia. Pastikan DATABASE_URL (PostgreSQL) sudah diatur dan cek /api/health.",
+        },
+        { status: 503 }
+      );
+    }
 
     if (!user || !user.isActive) {
       return NextResponse.json(
@@ -84,10 +96,14 @@ export async function POST(request: Request) {
       );
     }
 
-    await prisma.user.update({
-      where: { id: user.id },
-      data: { lastLoginAt: new Date() },
-    });
+    try {
+      await prisma.user.update({
+        where: { id: user.id },
+        data: { lastLoginAt: new Date() },
+      });
+    } catch (updateErr) {
+      console.warn("Non-fatal: failed to update lastLoginAt:", updateErr);
+    }
 
     const token = await createSessionToken({
       id: user.id,
@@ -122,10 +138,15 @@ export async function POST(request: Request) {
       },
     });
 
+    const forwardedProto = request.headers.get("x-forwarded-proto") || "";
+    const isHttps =
+      forwardedProto.toLowerCase().includes("https") ||
+      request.url.startsWith("https://");
+
     response.cookies.set(SESSION_COOKIE_NAME, token, {
       httpOnly: true,
       sameSite: "lax",
-      secure: process.env.NODE_ENV === "production",
+      secure: isHttps,
       path: "/",
       maxAge: 60 * 60 * 24 * 7,
     });

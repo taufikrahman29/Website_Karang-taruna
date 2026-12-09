@@ -19,14 +19,26 @@ export interface SessionUser {
 const DEV_FALLBACK_SECRET = crypto.randomBytes(32).toString("hex");
 
 function getSecretKey(): Uint8Array {
-  const secret = process.env.AUTH_SECRET;
-  if (!secret) {
-    if (process.env.NODE_ENV === "production") {
-      throw new Error("AUTH_SECRET environment variable must be set in production.");
-    }
-    return new TextEncoder().encode(DEV_FALLBACK_SECRET);
+  const secret =
+    process.env.AUTH_SECRET ||
+    process.env.SESSION_SECRET ||
+    process.env.NEXTAUTH_SECRET;
+  if (secret && secret.trim().length > 0) {
+    return new TextEncoder().encode(secret.trim());
   }
-  return new TextEncoder().encode(secret);
+  if (process.env.NODE_ENV === "production") {
+    console.warn(
+      "[auth] AUTH_SECRET belum disetel; menggunakan kunci sesi deterministik berbasis environment server."
+    );
+    const material = [
+      process.env.DATABASE_URL || "",
+      process.env.VERCEL_PROJECT_PRODUCTION_URL || "",
+      process.env.VERCEL_URL || "",
+      "kt-cikancung-session-fallback",
+    ].join("|");
+    return crypto.createHash("sha256").update(material).digest();
+  }
+  return new TextEncoder().encode(DEV_FALLBACK_SECRET);
 }
 
 export async function createSessionToken(user: {

@@ -116,6 +116,11 @@ async function main() {
   const fallbackPass = crypto.randomBytes(12).toString("hex");
   const defaultPassword = process.env.SEED_DEFAULT_PASSWORD || fallbackPass;
   const kartaAdminPassword = process.env.SEED_ADMIN_PASSWORD || fallbackPass;
+  if (!process.env.SEED_ADMIN_PASSWORD) {
+    console.warn(
+      "[seed] PERINGATAN: SEED_ADMIN_PASSWORD belum disetel di environment variables."
+    );
+  }
   const defaultPasswordHash = await bcrypt.hash(defaultPassword, 10);
   const kartaAdminHash = await bcrypt.hash(kartaAdminPassword, 10);
 
@@ -123,9 +128,9 @@ async function main() {
     where: { email: "karta26@karangtarunacikancung.or.id" },
     update: {
       username: "karta26",
-      passwordHash: kartaAdminHash,
       role: Role.SUPER_ADMIN,
       isActive: true,
+      ...(process.env.SEED_ADMIN_PASSWORD ? { passwordHash: kartaAdminHash } : {}),
     },
     create: {
       name: "Admin Karang Taruna (Karta26)",

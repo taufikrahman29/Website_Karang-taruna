@@ -70,16 +70,26 @@ export function OverviewDashboardClient({
   villageName: string | null;
 }) {
   const [data, setData] = useState<OverviewData | null>(null);
+  const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch("/api/admin/overview")
-      .then((r) => r.json())
+    fetch("/api/admin/overview", { credentials: "same-origin" })
+      .then(async (r) => {
+        const d = await r.json().catch(() => null);
+        if (!r.ok || !d?.stats) {
+          throw new Error(d?.error || "Gagal memuat ringkasan dashboard.");
+        }
+        return d as OverviewData;
+      })
       .then((d) => setData(d))
+      .catch((err) =>
+        setError(err instanceof Error ? err.message : "Gagal memuat data dashboard.")
+      )
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading || !data) {
+  if (loading) {
     return (
       <div className="space-y-6">
         <Skeleton className="h-24 w-full" />
@@ -90,6 +100,16 @@ export function OverviewDashboardClient({
         </div>
         <Skeleton className="h-80 w-full" />
       </div>
+    );
+  }
+
+  if (error || !data) {
+    return (
+      <Card>
+        <CardContent className="p-6 text-sm text-red-600 dark:text-red-300">
+          {error || "Data dashboard belum tersedia."}
+        </CardContent>
+      </Card>
     );
   }
 
