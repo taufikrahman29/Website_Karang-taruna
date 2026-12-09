@@ -29,9 +29,9 @@ export async function POST(request: Request) {
     const formData = await request.formData();
     const file = formData.get("file");
     const folderRaw = String(formData.get("folder") ?? "images");
-    const folder = (["images", "documents", "avatars", "reports"].includes(folderRaw)
+    const folder = (["images", "documents", "avatars", "reports", "sk"].includes(folderRaw)
       ? folderRaw
-      : "images") as "images" | "documents" | "avatars" | "reports";
+      : "images") as "images" | "documents" | "avatars" | "reports" | "sk";
 
     if (!(file instanceof File)) {
       return NextResponse.json({ error: "Berkas tidak ditemukan." }, { status: 400 });

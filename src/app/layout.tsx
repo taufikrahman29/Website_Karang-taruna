@@ -56,7 +56,12 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${jakarta.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#F5F7FB] dark:bg-[#060D1F] text-slate-900 dark:text-slate-100">
+      <body className="min-h-full flex flex-col bg-[#F5F7FB] dark:bg-[#060D1F] text-slate-900 dark:text-slate-100 transition-colors duration-300">
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('kt_theme');var d=t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);}catch(e){}})();`,
+          }}
+        />
         <ToastProvider>{children}</ToastProvider>
       </body>
     </html>

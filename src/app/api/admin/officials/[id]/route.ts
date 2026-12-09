@@ -14,6 +14,7 @@ const updateSchema = z.object({
   period: z.string().optional(),
   orderIndex: z.number().int().optional(),
   bio: z.string().nullable().optional(),
+  photoUrl: z.string().nullable().optional(),
   phone: z.string().nullable().optional(),
   email: z.string().nullable().optional(),
   history: z.string().nullable().optional(),

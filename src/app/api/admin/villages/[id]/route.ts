@@ -9,7 +9,10 @@ const updateSchema = z.object({
   name: z.string().min(3).max(120).optional(),
   code: z.string().nullable().optional(),
   chairpersonName: z.string().nullable().optional(),
+  chairpersonPhotoUrl: z.string().nullable().optional(),
   chairpersonPhone: z.string().nullable().optional(),
+  skDocumentUrl: z.string().nullable().optional(),
+  skFileName: z.string().nullable().optional(),
   email: z.string().nullable().optional(),
   address: z.string().nullable().optional(),
   period: z.string().optional(),
@@ -39,9 +42,28 @@ export async function PUT(
     return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Data tidak valid." }, { status: 400 });
   }
 
+  const { skDocumentUrl, skFileName, ...rest } = parsed.data;
+  const skData =
+    skDocumentUrl === undefined
+      ? {}
+      : skDocumentUrl
+      ? {
+          skDocumentUrl,
+          skFileName: skFileName || "SK-Kepengurusan.pdf",
+          skUploadedAt: new Date(),
+        }
+      : {
+          skDocumentUrl: null,
+          skFileName: null,
+          skUploadedAt: null,
+        };
+
   const updated = await prisma.village.update({
     where: { id },
-    data: parsed.data,
+    data: {
+      ...rest,
+      ...skData,
+    },
   });
 
   await logAudit({

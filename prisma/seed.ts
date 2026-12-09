@@ -1,7 +1,6 @@
 import {
   PrismaClient,
   Role,
-  OfficialLevel,
   MemberStatus,
   ProgramStatus,
   NewsCategory,
@@ -215,80 +214,12 @@ async function main() {
     },
   });
 
-  // 4. Structural Officials Template (tidak mengarang nama pejabat resmi)
-  const existingOfficials = await prisma.official.count();
-  if (existingOfficials === 0) {
-    const structureTemplate = [
-      {
-        fullName: "Menunggu Pengisian Data Resmi",
-        position: "Ketua Karang Taruna Kecamatan",
-        division: "Pimpinan Harian",
-        orderIndex: 1,
-        bio: "Pimpinan tertinggi organisasi tingkat kecamatan yang mengoordinasikan seluruh bidang dan Karang Taruna Desa.",
-      },
-      {
-        fullName: "Menunggu Pengisian Data Resmi",
-        position: "Wakil Ketua",
-        division: "Pimpinan Harian",
-        orderIndex: 2,
-        bio: "Membantu Ketua dalam koordinasi program lintas bidang dan pembinaan Karang Taruna Desa.",
-      },
-      {
-        fullName: "Menunggu Pengisian Data Resmi",
-        position: "Sekretaris Kecamatan",
-        division: "Kesekretariatan",
-        orderIndex: 3,
-        bio: "Mengelola tata kelola administrasi, persuratan (E-Letter), dan arsip kelembagaan.",
-      },
-      {
-        fullName: "Menunggu Pengisian Data Resmi",
-        position: "Bendahara Kecamatan",
-        division: "Keuangan & Transparansi",
-        orderIndex: 4,
-        bio: "Mengelola keuangan organisasi secara transparan dan akuntabel.",
-      },
-      {
-        fullName: "Menunggu Pengisian Data Resmi",
-        position: "Koordinator Bidang Sosial & Kemanusiaan",
-        division: "Bidang Sosial & Pengabdian",
-        orderIndex: 5,
-        bio: "Menggerakkan program Cikancung Peduli, tanggap bencana, dan santunan sosial.",
-      },
-      {
-        fullName: "Menunggu Pengisian Data Resmi",
-        position: "Koordinator Bidang Ekonomi & UMKM",
-        division: "Bidang Pemberdayaan Ekonomi",
-        orderIndex: 6,
-        bio: "Mendorong kemandirian ekonomi pemuda melalui program Pemuda Berdaya.",
-      },
-      {
-        fullName: "Menunggu Pengisian Data Resmi",
-        position: "Koordinator Bidang Lingkungan Hidup",
-        division: "Bidang Lingkungan & Kebersihan",
-        orderIndex: 7,
-        bio: "Menginisiasi program Cikancung Hijau, pengelolaan sampah, dan penghijauan.",
-      },
-      {
-        fullName: "Menunggu Pengisian Data Resmi",
-        position: "Koordinator Bidang Digital & Publikasi",
-        division: "Bidang Teknologi & Humas",
-        orderIndex: 8,
-        bio: "Mengelola Digital Youth Movement, literasi digital, serta informasi publik.",
-      },
-    ];
-
-    for (const off of structureTemplate) {
-      await prisma.official.create({
-        data: {
-          ...off,
-          level: OfficialLevel.KECAMATAN,
-          period: "2024–2029",
-          history: "Slot struktur organisasi siap diperbarui melalui modul E-Organization.",
-          isActive: true,
-        },
-      });
-    }
-  }
+  // 4. Clean up any legacy placeholder officials (Admin mengisi data resmi via E-Organization)
+  await prisma.official.deleteMany({
+    where: {
+      fullName: { contains: "Menunggu Pengisian" },
+    },
+  });
 
   // 5. Six Strategic Programs (Program Strategis Organisasi)
   const programsData = [

@@ -190,23 +190,27 @@ model User {
 }
 
 model Village {
-  id               String   @id @default(cuid())
-  name             String
-  slug             String   @unique
-  code             String?
-  logoUrl          String?
-  chairpersonName  String?
-  chairpersonPhone String?
-  email            String?
-  address          String?
-  period           String   @default("2024–2029")
-  profile          String?
-  vision           String?
-  mission          String?
-  workPrograms     String?
-  isActive         Boolean  @default(true)
-  createdAt        DateTime @default(now())
-  updatedAt        DateTime @updatedAt
+  id                  String    @id @default(cuid())
+  name                String
+  slug                String    @unique
+  code                String?
+  logoUrl             String?
+  chairpersonName     String?
+  chairpersonPhotoUrl String?
+  chairpersonPhone    String?
+  skDocumentUrl       String?
+  skFileName          String?
+  skUploadedAt        DateTime?
+  email               String?
+  address             String?
+  period              String    @default("2024–2029")
+  profile             String?
+  vision              String?
+  mission             String?
+  workPrograms        String?
+  isActive            Boolean   @default(true)
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
 
   users        User[]
   officials    Official[]

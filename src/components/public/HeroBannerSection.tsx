@@ -12,7 +12,6 @@ interface HeroBannerSectionProps {
 
 export function HeroBannerSection({
   orgName = "Karang Taruna Kecamatan Cikancung",
-  logoUrl = "/images/logo-karang-taruna.png",
   description,
 }: HeroBannerSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -55,13 +54,13 @@ export function HeroBannerSection({
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden bg-gradient-to-r from-[#041133] via-[#051842] to-[#041236] text-white"
+      className="relative overflow-hidden bg-gradient-to-r from-[#EAF2FF] via-[#F4F8FF] to-[#FFFFFF] text-[#071B4D] dark:from-[#041133] dark:via-[#051842] dark:to-[#041236] dark:text-white transition-colors duration-300"
     >
-      {/* Subtle Mega-Mendung / Cloud Decorative Texture on Right Navy Zone */}
+      {/* Subtle Mega-Mendung / Cloud Decorative Texture on Right Zone */}
       <svg
         aria-hidden="true"
         viewBox="0 0 420 520"
-        className="pointer-events-none absolute right-0 top-0 h-full w-64 sm:w-80 lg:w-[440px] opacity-[0.11] text-[#38BDF8]"
+        className="pointer-events-none absolute right-0 top-0 h-full w-64 sm:w-80 lg:w-[440px] opacity-[0.09] dark:opacity-[0.11] text-[#0D6EFD] dark:text-[#38BDF8]"
         fill="none"
       >
         <path
@@ -84,14 +83,12 @@ export function HeroBannerSection({
       {/* Ambient Sky Glow Behind Right Column */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-[-6%] top-[-18%] h-80 w-80 rounded-full bg-[#1D4ED8]/30 blur-3xl"
+        className="pointer-events-none absolute right-[-6%] top-[-18%] h-80 w-80 rounded-full bg-[#0D6EFD]/12 dark:bg-[#1D4ED8]/30 blur-3xl"
       />
 
       {/* DESKTOP & MOBILE UNIFIED HERO STAGE */}
-      <div className="relative mx-auto max-w-[1440px] lg:min-h-[540px] xl:min-h-[590px] flex flex-col justify-between">
-        {/* LEFT SCENIC PHOTOGRAPH LAYER:
-            - Mobile/Tablet (< lg): Full-width natural 560x429 aspect at top so Pak Ridwan, flag, mountain & mosque are 100% uncropped.
-            - Desktop (lg+): Absolute left 60% background with smooth horizontal feather fade into the navy right panel. */}
+      <div className="relative mx-auto max-w-[1440px] lg:min-h-[520px] xl:min-h-[570px] flex flex-col justify-between">
+        {/* LEFT SCENIC PHOTOGRAPH LAYER */}
         <div
           aria-hidden="true"
           className="relative w-full aspect-[560/429] lg:aspect-auto lg:absolute lg:inset-y-0 lg:left-0 lg:w-[60%] overflow-hidden hero-banner-reveal"
@@ -152,7 +149,7 @@ export function HeroBannerSection({
             }}
           />
 
-          {/* 4. Natural Merah Putih Flag Flutter (measured inside 560x429: left=38.8%, top=6%, w=9.5%, h=16.5%) */}
+          {/* 4. Natural Merah Putih Flag Flutter */}
           <div className="hero-flag-wave pointer-events-none absolute left-[38.8%] top-[6%] h-[16.5%] w-[9.6%] overflow-hidden rounded-xs">
             <div
               className="hero-flag-sheen h-full w-[180%]"
@@ -164,113 +161,68 @@ export function HeroBannerSection({
             />
           </div>
 
-          {/* Seamless Right-Edge Feather Fade into Navy Right Column (Desktop) */}
-          <div className="hidden lg:block pointer-events-none absolute inset-y-0 right-0 w-[34%] bg-gradient-to-l from-[#04153B] via-[#04153B]/80 to-transparent" />
+          {/* Feather Fade into Right Column (Adapts Light/Dark cleanly) */}
+          <div className="hidden lg:block pointer-events-none absolute inset-y-0 right-0 w-[36%] bg-gradient-to-l from-[#F4F8FF] via-[#F4F8FF]/85 to-transparent dark:from-[#04153B] dark:via-[#04153B]/80 dark:to-transparent" />
 
-          {/* Clean Bottom Gradient Scrim over Button Zone (hides baked mockup bottom bar smoothly while keeping Pak Ridwan clear) */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[23%] bg-gradient-to-t from-[#041436] via-[#041436]/92 to-transparent lg:left-[44%]" />
+          {/* Clean Bottom Gradient Scrim over Baked Mockup Buttons */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[23%] bg-gradient-to-t from-[#F0F6FF] via-[#F0F6FF]/95 to-transparent dark:from-[#041436] dark:via-[#041436]/92 dark:to-transparent lg:left-[44%]" />
         </div>
 
-        {/* FOREGROUND CONTENT OVERLAY:
-            - Right side on desktop (matching mockup spacing, typography & colors)
-            - Cleanly positioned right below the feathered mobile photo on smartphone */}
-        <div className="relative z-10 flex flex-1 flex-col justify-between px-4 sm:px-8 lg:px-12 pb-12 sm:pb-14 pt-2 lg:pt-7">
-          {/* Top-Right Official Logo + Glowing Aura (Desktop & Tablet) */}
-          <div className="hidden lg:flex justify-end">
-            <div className="relative flex items-center gap-3">
-              <div className="relative h-12 w-12 shrink-0 flex items-center justify-center">
-                <div
-                  aria-hidden="true"
-                  className="hero-logo-glow pointer-events-none absolute left-1/2 top-1/2 h-20 w-20 rounded-full mix-blend-screen"
-                  style={{
-                    background:
-                      "radial-gradient(circle, rgba(255,232,140,0.68) 0%, rgba(56,189,248,0.34) 48%, transparent 74%)",
-                  }}
-                />
-                <img
-                  src={logoUrl || "/images/logo-karang-taruna.png"}
-                  alt="Logo Karang Taruna"
-                  className="relative h-11 w-11 object-contain drop-shadow-[0_4px_14px_rgba(0,0,0,0.5)]"
-                />
-              </div>
-              <div className="leading-tight text-left">
-                <div className="font-heading text-sm font-extrabold tracking-wide text-white">
-                  KARANG TARUNA
-                </div>
-                <div className="text-[11px] font-bold tracking-wider text-slate-200">
-                  {shortRegion}
-                </div>
-              </div>
-            </div>
-          </div>
-
+        {/* FOREGROUND CONTENT OVERLAY */}
+        <div className="relative z-10 flex flex-1 flex-col justify-end px-4 sm:px-8 lg:px-12 pb-12 sm:pb-14 pt-2 lg:pt-10">
           {/* Center-Right Hero Headline Block */}
-          <div className="lg:ml-auto lg:w-[49%] xl:w-[47%] lg:my-auto py-3 lg:py-4">
+          <div className="lg:ml-auto lg:w-[49%] xl:w-[47%] lg:my-auto py-3 lg:py-6">
             <div className="hero-title-zoom-in space-y-3">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#38BDF8]/35 bg-[#08225A]/80 px-3.5 py-1.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] text-slate-100 shadow-sm backdrop-blur-md">
-                <span className="h-2 w-2 rounded-full bg-[#38BDF8] shadow-[0_0_10px_#38BDF8]" />
-                <span>Portal Resmi • {shortRegion}</span>
-                <span
-                  aria-hidden="true"
-                  className="inline-flex h-3 w-4 flex-col overflow-hidden rounded-[2px] border border-white/25 shrink-0"
-                >
-                  <span className="h-1/2 w-full bg-[#DC2626]" />
-                  <span className="h-1/2 w-full bg-white" />
-                </span>
-              </div>
-
               <h1 className="font-heading font-extrabold uppercase tracking-tight leading-[1.03]">
-                <span className="block text-3xl sm:text-4xl lg:text-[44px] xl:text-[50px] text-[#EAB308] drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)]">
+                <span className="block text-3xl sm:text-4xl lg:text-[44px] xl:text-[50px] text-[#071B4D] dark:text-[#EAB308] dark:drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)]">
                   AKSI SOSIAL
                 </span>
-                <span className="block text-3xl sm:text-4xl lg:text-[42px] xl:text-[48px] text-[#FACC15] drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)]">
+                <span className="block text-3xl sm:text-4xl lg:text-[42px] xl:text-[48px] text-[#B45309] dark:text-[#FACC15] dark:drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)]">
                   KARANG TARUNA
                 </span>
-                <span className="mt-1 block text-xl sm:text-2xl lg:text-[26px] xl:text-[30px] text-[#38BDF8] tracking-wide">
+                <span className="mt-1 block text-xl sm:text-2xl lg:text-[26px] xl:text-[30px] text-[#0D6EFD] dark:text-[#38BDF8] tracking-wide">
                   {shortRegion}
                 </span>
               </h1>
 
-              <p className="font-heading italic text-base sm:text-lg lg:text-[19px] font-medium text-slate-100">
+              <p className="font-heading italic text-base sm:text-lg lg:text-[19px] font-semibold text-[#071B4D]/90 dark:text-slate-100">
                 “Berbagi untuk Negeri, Bersama Karang Taruna”
               </p>
 
-              <p className="text-xs sm:text-sm text-slate-200/95 leading-relaxed max-w-xl">
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-200/95 leading-relaxed max-w-xl">
                 {description?.split("\n")[0] ??
                   "Wadah pengembangan generasi muda yang berorientasi pada penguatan kapasitas kepemudaan, pemberdayaan sosial, pengembangan potensi lokal, serta peningkatan partisipasi masyarakat."}
               </p>
             </div>
           </div>
 
-          {/* Bottom Action Buttons Row:
-              - On Desktop (lg+): Aligned cleanly to the right of Pak Ridwan across the bottom of the Hero
-              - On Mobile (< lg): Comfortable 2x2 responsive button grid */}
-          <div className="hero-title-zoom-in pt-3 lg:pt-2 lg:pl-[26%] xl:pl-[25%]">
+          {/* Bottom Action Buttons Row */}
+          <div className="hero-title-zoom-in pt-3 lg:pt-4 lg:pl-[26%] xl:pl-[25%]">
             <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3">
               <Link
                 href="/tentang-kami"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#38BDF8] to-[#0EA5E9] px-3.5 sm:px-5 py-2.5 sm:py-3 text-xs sm:text-sm font-bold text-[#041133] hover:brightness-110 transition-all shadow-[0_8px_24px_rgba(14,165,233,0.35)]"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0D6EFD] to-[#0284C7] dark:from-[#38BDF8] dark:to-[#0EA5E9] px-3.5 sm:px-5 py-2.5 sm:py-3 text-xs sm:text-sm font-bold text-white dark:text-[#041133] hover:brightness-110 transition-all shadow-[0_8px_24px_rgba(13,110,253,0.28)] dark:shadow-[0_8px_24px_rgba(14,165,233,0.35)]"
               >
                 <Compass className="h-4 w-4 shrink-0" />
                 <span className="truncate">Jelajahi Organisasi</span>
               </Link>
               <Link
                 href="/program"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-[#0C2154]/80 px-3.5 sm:px-5 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold text-white hover:bg-[#143073] transition-all backdrop-blur-md"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#071B4D]/20 dark:border-white/25 bg-white/90 dark:bg-[#0C2154]/80 px-3.5 sm:px-5 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold text-[#071B4D] dark:text-white hover:bg-slate-50 dark:hover:bg-[#143073] transition-all backdrop-blur-md shadow-sm"
               >
-                <Layers className="h-4 w-4 shrink-0 text-slate-200" />
+                <Layers className="h-4 w-4 shrink-0 text-[#0D6EFD] dark:text-slate-200" />
                 <span className="truncate">Lihat Program</span>
               </Link>
               <Link
                 href="/aspirasi"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] border border-white/15 px-3.5 sm:px-5 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold text-white hover:brightness-110 transition-all shadow-[0_8px_20px_rgba(29,78,216,0.35)]"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#071B4D] to-[#1D4ED8] dark:from-[#2563EB] dark:to-[#1D4ED8] border border-white/15 px-3.5 sm:px-5 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold text-white hover:brightness-110 transition-all shadow-[0_8px_20px_rgba(7,27,77,0.25)] dark:shadow-[0_8px_20px_rgba(29,78,216,0.35)]"
               >
                 <MessageSquarePlus className="h-4 w-4 shrink-0 text-[#38BDF8]" />
                 <span className="truncate">Aspirasi Digital</span>
               </Link>
               <Link
                 href="/anggota/daftar"
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#38BDF8]/35 bg-[#061844]/85 px-3.5 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold text-[#38BDF8] hover:bg-[#0D2A6B] hover:text-white transition-all backdrop-blur-md"
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#0D6EFD]/35 dark:border-[#38BDF8]/35 bg-[#EFF6FF]/95 dark:bg-[#061844]/85 px-3.5 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold text-[#0D6EFD] dark:text-[#38BDF8] hover:bg-[#DBEAFE] dark:hover:bg-[#0D2A6B] dark:hover:text-white transition-all backdrop-blur-md"
               >
                 <UserPlus className="h-4 w-4 shrink-0" />
                 <span className="truncate">Daftar Anggota</span>

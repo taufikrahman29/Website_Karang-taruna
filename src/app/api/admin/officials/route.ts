@@ -15,9 +15,11 @@ const officialSchema = z.object({
   period: z.string().min(4).max(40),
   orderIndex: z.number().int().optional(),
   bio: z.string().optional().nullable(),
+  photoUrl: z.string().optional().nullable(),
   phone: z.string().optional().nullable(),
   email: z.string().optional().nullable(),
   history: z.string().optional().nullable(),
+  isActive: z.boolean().optional(),
 });
 
 export async function GET() {
@@ -76,9 +78,11 @@ export async function POST(request: Request) {
       period: sanitizePlainText(parsed.data.period),
       orderIndex: parsed.data.orderIndex ?? 0,
       bio: parsed.data.bio || null,
+      photoUrl: parsed.data.photoUrl || null,
       phone: parsed.data.phone || null,
       email: parsed.data.email || null,
       history: parsed.data.history || null,
+      isActive: parsed.data.isActive ?? true,
     },
   });
 

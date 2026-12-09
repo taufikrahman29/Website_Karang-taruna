@@ -5,7 +5,7 @@ import { Upload, CheckCircle2 } from "lucide-react";
 import { useToast } from "@/components/ui/toast";
 
 interface FileUploadInputProps {
-  folder: "images" | "documents" | "avatars" | "reports";
+  folder: "images" | "documents" | "avatars" | "reports" | "sk";
   label?: string;
   accept?: string;
   value?: string;
