@@ -203,7 +203,7 @@ h1, h2, h3, h4, .font-heading {
 }
 
 .hero-flag-wave {
-  transform-origin: right center;
+  transform-origin: left center;
   animation: heroFlagRipple 3.2s ease-in-out infinite;
   will-change: transform;
 }

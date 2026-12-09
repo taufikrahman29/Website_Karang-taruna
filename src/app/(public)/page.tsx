@@ -115,10 +115,9 @@ export default async function HomePage() {
       )}
       {/* 1. HERO SECTION */}
       <HeroBannerSection
-        slogan={settings?.slogan}
+        orgName={settings?.orgName}
+        logoUrl={settings?.logoUrl}
         description={settings?.description}
-        motto={settings?.motto}
-        tagline={settings?.tagline}
       />
 
       {/* 2. STATISTIK ORGANISASI */}
