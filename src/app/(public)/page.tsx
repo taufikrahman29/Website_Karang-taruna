@@ -119,8 +119,7 @@ export default async function HomePage() {
         <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#FFFFFF_1px,transparent_1px)] [background-size:24px_24px]" />
         <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-[#38BDF8]/30 blur-3xl" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7 space-y-6 animate-fade-up">
+          <div className="max-w-4xl space-y-6 animate-fade-up">
               <h1 className="font-heading text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]">
                 {settings?.slogan ?? "PEMUDA BERGERAK. MASYARAKAT BERDAYA."}
               </h1>
@@ -162,31 +161,6 @@ export default async function HomePage() {
                 <span>•</span>
                 <span>{settings?.tagline ?? "Kolaborasi • Kepedulian • Pengabdian • Pemberdayaan"}</span>
               </div>
-            </div>
-
-            <div className="lg:col-span-5">
-              <div className="relative rounded-3xl border border-white/20 bg-white/10 p-3 backdrop-blur-md shadow-2xl">
-                <img
-                  src={settings?.heroImageUrl || "/images/hero-banner.svg"}
-                  alt="Portal Digital Karang Taruna Kecamatan Cikancung"
-                  className="w-full h-auto rounded-2xl object-cover"
-                />
-                <div className="mt-3 grid grid-cols-3 gap-2 text-center">
-                  <div className="rounded-xl bg-[#071B4D]/80 px-3 py-2.5 border border-white/10">
-                    <div className="text-xs text-slate-300">Pilar 1</div>
-                    <div className="text-xs font-bold text-[#38BDF8]">Public Portal</div>
-                  </div>
-                  <div className="rounded-xl bg-[#071B4D]/80 px-3 py-2.5 border border-white/10">
-                    <div className="text-xs text-slate-300">Pilar 2</div>
-                    <div className="text-xs font-bold text-[#38BDF8]">Org System</div>
-                  </div>
-                  <div className="rounded-xl bg-[#071B4D]/80 px-3 py-2.5 border border-white/10">
-                    <div className="text-xs text-slate-300">Pilar 3</div>
-                    <div className="text-xs font-bold text-[#38BDF8]">Youth Network</div>
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </section>
