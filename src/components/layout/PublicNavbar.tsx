@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { HEADER_NAV_GROUPS } from "@/lib/navigation";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { MobileNavDrawer } from "@/components/layout/MobileNavDrawer";
 
 interface PublicNavbarProps {
   orgName?: string;
@@ -29,11 +30,8 @@ export function PublicNavbar({
 }: PublicNavbarProps) {
   const pathname = usePathname();
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    setOpenDropdown(null);
-  }, [pathname]);
 
   useEffect(() => {
     const handleOutside = (e: MouseEvent) => {
@@ -165,6 +163,7 @@ export function PublicNavbar({
                           <Link
                             key={item.href}
                             href={item.href}
+                            onClick={() => setOpenDropdown(null)}
                             className={`block rounded-xl px-3.5 py-2.5 transition-colors ${
                               active
                                 ? "bg-[#1D4ED8]/10 text-[#1D4ED8] dark:text-blue-300"
@@ -194,21 +193,51 @@ export function PublicNavbar({
             <ThemeToggle />
             <Link
               href="/anggota/daftar"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#1D4ED8] to-[#0EA5E9] px-3.5 py-2 text-xs sm:text-sm font-bold text-white hover:opacity-95 transition-all shadow-sm"
+              className="hidden lg:inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#1D4ED8] to-[#0EA5E9] px-3.5 py-2 text-xs sm:text-sm font-bold text-white hover:opacity-95 transition-all shadow-sm"
             >
               <UserPlus className="h-4 w-4" />
               <span>Gabung Anggota</span>
             </Link>
-            <Link
-              href={isLoggedIn ? "/admin" : "/login"}
-              className="lg:hidden inline-flex items-center gap-1.5 rounded-xl bg-[#071B4D] dark:bg-[#1D4ED8] px-3 py-2 text-xs font-bold text-white"
+
+            {/* Modern Animated Hamburger Trigger (Mobile & Tablet) */}
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-expanded={mobileMenuOpen}
+              aria-label={mobileMenuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
+              className="lg:hidden relative flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 dark:border-white/15 bg-[#071B4D] text-white shadow-sm transition-all duration-200 hover:bg-[#0C276B] active:scale-95 cursor-pointer"
             >
-              <ShieldCheck className="h-3.5 w-3.5 text-[#38BDF8]" />
-              <span>{isLoggedIn ? "Admin" : "Masuk"}</span>
-            </Link>
+              <span className="flex h-4 w-5 flex-col items-end justify-between">
+                <span
+                  className={`block h-[2px] w-full rounded-full bg-white transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    mobileMenuOpen ? "translate-y-[7px] rotate-45" : ""
+                  }`}
+                />
+                <span
+                  className={`block h-[2px] rounded-full bg-[#38BDF8] transition-all duration-200 ${
+                    mobileMenuOpen ? "w-0 opacity-0" : "w-3.5 opacity-100"
+                  }`}
+                />
+                <span
+                  className={`block h-[2px] w-full rounded-full bg-white transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    mobileMenuOpen ? "-translate-y-[7px] -rotate-45" : ""
+                  }`}
+                />
+              </span>
+            </button>
           </div>
         </div>
       </div>
+
+      {/* Unified Dark Navy Glassmorphism Mobile Drawer */}
+      <MobileNavDrawer
+        isOpen={mobileMenuOpen}
+        onClose={() => setMobileMenuOpen(false)}
+        orgName={orgName}
+        logoUrl={logoUrl}
+        isLoggedIn={isLoggedIn}
+        userName={userName}
+      />
     </header>
   );
 }

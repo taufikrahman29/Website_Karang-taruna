@@ -35,8 +35,8 @@ export default async function TentangKamiPage() {
       />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 space-y-12">
-        {/* Profil */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        {/* Profil & Sejarah */}
+        <div id="sejarah" className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center scroll-mt-28">
           <div className="lg:col-span-7 space-y-4">
             <Badge variant="blue">Organisasi Sosial Kepemudaan</Badge>
             <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#071B4D] dark:text-white">
@@ -72,7 +72,7 @@ export default async function TentangKamiPage() {
         </div>
 
         {/* Visi & Misi */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div id="visi-misi" className="grid grid-cols-1 lg:grid-cols-12 gap-6 scroll-mt-28">
           <Card className="lg:col-span-5 bg-gradient-to-br from-[#071B4D] to-[#1D4ED8] text-white border-none">
             <CardContent className="p-8 space-y-4">
               <div className="h-12 w-12 rounded-2xl bg-[#38BDF8] text-[#071B4D] flex items-center justify-center">

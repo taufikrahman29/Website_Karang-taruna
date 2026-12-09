@@ -1,7 +1,6 @@
 import React from "react";
 import { PublicNavbar } from "@/components/layout/PublicNavbar";
 import { PublicFooter } from "@/components/layout/PublicFooter";
-import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { getWebsiteSettings } from "@/lib/queries";
 import { getSession } from "@/lib/auth";
 import { canAccessAdmin } from "@/lib/rbac";
@@ -21,7 +20,7 @@ export default async function PublicLayout({
   const isLoggedIn = Boolean(session && canAccessAdmin(session.role));
 
   return (
-    <div className="min-h-screen flex flex-col pb-24 lg:pb-0">
+    <div className="min-h-screen flex flex-col">
       <PublicNavbar
         orgName={settings?.orgName}
         logoUrl={settings?.logoUrl}
@@ -38,10 +37,6 @@ export default async function PublicLayout({
         officeAddress={settings?.officeAddress}
         email={settings?.email}
         phone={settings?.phone}
-      />
-      <MobileBottomNav
-        isLoggedIn={isLoggedIn}
-        userName={session?.name ?? null}
       />
     </div>
   );
