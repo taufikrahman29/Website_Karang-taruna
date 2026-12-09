@@ -70,6 +70,62 @@ export async function POST(request: Request) {
         },
         include: { village: { select: { name: true } } },
       });
+
+      // Fallback bootstrap on fresh PostgreSQL DB when runtime env vars are set
+      if (!user && (await prisma.user.count()) === 0) {
+        const bootstrapConfigs = [
+          process.env.SEED_KETUA_PASSWORD
+            ? {
+                name: "Ketua Karang Taruna Cikancung",
+                username: (process.env.SEED_KETUA_USERNAME || "ketua_cikancung")
+                  .trim()
+                  .toLowerCase(),
+                email: "ketua_cikancung@karangtarunacikancung.or.id",
+                password: process.env.SEED_KETUA_PASSWORD,
+              }
+            : null,
+          process.env.SEED_ADMIN_PASSWORD
+            ? {
+                name: "Admin Karang Taruna (Karta26)",
+                username: "karta26",
+                email: "karta26@karangtarunacikancung.or.id",
+                password: process.env.SEED_ADMIN_PASSWORD,
+              }
+            : null,
+        ].filter(Boolean) as Array<{
+          name: string;
+          username: string;
+          email: string;
+          password: string;
+        }>;
+
+        for (const cfg of bootstrapConfigs) {
+          const passwordHash = await bcrypt.hash(cfg.password, 10);
+          await prisma.user.upsert({
+            where: { email: cfg.email },
+            update: {},
+            create: {
+              name: cfg.name,
+              username: cfg.username,
+              email: cfg.email,
+              passwordHash,
+              role: "SUPER_ADMIN",
+              isActive: true,
+            },
+          });
+        }
+
+        user = await prisma.user.findFirst({
+          where: {
+            OR: [
+              { email: normalized },
+              { username: normalized },
+              { username: rawIdentifier },
+            ],
+          },
+          include: { village: { select: { name: true } } },
+        });
+      }
     } catch (dbErr) {
       console.error("Login database query failed:", dbErr);
       return NextResponse.json(

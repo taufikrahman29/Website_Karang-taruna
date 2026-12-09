@@ -14,7 +14,9 @@ Vercel Serverless bersifat *read-only* dan tidak mendukung SQLite (`file:./dev.d
    - `DATABASE_URL`: String koneksi PostgreSQL (`postgresql://...`)
    - `AUTH_SECRET`: String acak minimal 32 karakter (buat dengan `openssl rand -base64 32`)
    - `NEXT_PUBLIC_APP_URL`: `https://website-karang-taruna-ten.vercel.app` (atau domain Anda)
-   - `SEED_ADMIN_PASSWORD`: Kata sandi akun `Karta26`
+   - `SEED_ADMIN_PASSWORD`: Kata sandi akun `karta26`
+   - `SEED_KETUA_USERNAME`: Username akun Ketua (`Ketua_cikancung`)
+   - `SEED_KETUA_PASSWORD`: Kata sandi akun Ketua
    - `SEED_DEFAULT_PASSWORD`: Kata sandi awal akun RBAC lainnya
 3. **Redeploy di Vercel**:
    - Saat build di Vercel berjalan, skrip `scripts/vercel-build.mjs` akan otomatis:

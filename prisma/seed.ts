@@ -141,6 +141,31 @@ async function main() {
     },
   });
 
+  if (process.env.SEED_KETUA_PASSWORD) {
+    const ketuaUsername = (process.env.SEED_KETUA_USERNAME || "ketua_cikancung")
+      .trim()
+      .toLowerCase();
+    const ketuaHash = await bcrypt.hash(process.env.SEED_KETUA_PASSWORD, 10);
+    await prisma.user.upsert({
+      where: { email: "ketua_cikancung@karangtarunacikancung.or.id" },
+      update: {
+        name: "Ketua Karang Taruna Cikancung",
+        username: ketuaUsername,
+        passwordHash: ketuaHash,
+        role: Role.SUPER_ADMIN,
+        isActive: true,
+      },
+      create: {
+        name: "Ketua Karang Taruna Cikancung",
+        username: ketuaUsername,
+        email: "ketua_cikancung@karangtarunacikancung.or.id",
+        passwordHash: ketuaHash,
+        role: Role.SUPER_ADMIN,
+        isActive: true,
+      },
+    });
+  }
+
   const superAdmin = await prisma.user.upsert({
     where: { email: "superadmin@karangtarunacikancung.or.id" },
     update: {},
