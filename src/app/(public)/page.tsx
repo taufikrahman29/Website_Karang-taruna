@@ -5,14 +5,12 @@ import {
   Building2,
   CalendarDays,
   CheckCircle2,
-  Compass,
   FileText,
   Handshake,
   Layers,
   MapPin,
   Newspaper,
   Quote,
-  UserPlus,
   Users,
 } from "lucide-react";
 import { prisma } from "@/lib/prisma";
@@ -20,6 +18,7 @@ import { getWebsiteSettings } from "@/lib/queries";
 import { formatDateID } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
+import { HeroBannerSection } from "@/components/public/HeroBannerSection";
 
 export const dynamic = "force-dynamic";
 
@@ -115,55 +114,12 @@ export default async function HomePage() {
         </div>
       )}
       {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#071B4D] via-[#1D4ED8] to-[#0EA5E9] text-white">
-        <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#FFFFFF_1px,transparent_1px)] [background-size:24px_24px]" />
-        <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-[#38BDF8]/30 blur-3xl" />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-          <div className="max-w-4xl space-y-6 animate-fade-up">
-              <h1 className="font-heading text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]">
-                {settings?.slogan ?? "PEMUDA BERGERAK. MASYARAKAT BERDAYA."}
-              </h1>
-
-              <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl">
-                {settings?.description.split("\n")[0] ??
-                  "Karang Taruna Kecamatan Cikancung merupakan wadah pengembangan generasi muda yang berorientasi pada penguatan kapasitas kepemudaan, pemberdayaan sosial, pengembangan potensi lokal, serta peningkatan partisipasi pemuda dalam pembangunan masyarakat."}
-              </p>
-
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <Link
-                  href="/tentang-kami"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#38BDF8] px-6 py-3.5 text-sm font-bold text-[#071B4D] hover:bg-[#7DD3FC] transition-all shadow-lg"
-                >
-                  <Compass className="h-4 w-4" />
-                  <span>Jelajahi Organisasi</span>
-                </Link>
-                <Link
-                  href="/program"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/20 transition-all backdrop-blur-xs"
-                >
-                  <Layers className="h-4 w-4" />
-                  <span>Lihat Program</span>
-                </Link>
-                <Link
-                  href="/anggota/daftar"
-                  className="inline-flex items-center gap-2 rounded-xl px-4 py-3.5 text-sm font-semibold text-[#38BDF8] hover:text-sky-200 transition-colors"
-                >
-                  <UserPlus className="h-4 w-4" />
-                  <span>Daftar E-Membership</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
-
-              <div className="pt-4 border-t border-white/15 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-300">
-                <span className="font-semibold text-[#38BDF8]">
-                  Motto: {settings?.motto ?? "Muda Berkarya, Masyarakat Berdaya."}
-                </span>
-                <span>•</span>
-                <span>{settings?.tagline ?? "Kolaborasi • Kepedulian • Pengabdian • Pemberdayaan"}</span>
-              </div>
-          </div>
-        </div>
-      </section>
+      <HeroBannerSection
+        slogan={settings?.slogan}
+        description={settings?.description}
+        motto={settings?.motto}
+        tagline={settings?.tagline}
+      />
 
       {/* 2. STATISTIK ORGANISASI */}
       <section className="relative -mt-8 z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
